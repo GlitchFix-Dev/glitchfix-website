@@ -1,0 +1,331 @@
+/* GlitchFix.Dev — Apple-style layout with FFXVI accents.
+   Backgrounds: black and Apple's near-black greys, alternating by section.
+   Containers: borderless rounded tiles that sit straight on the section, never nested.
+   Colour: only in accents, taken from FFXVI's Eikons and crystals:
+     Twilight: Mothercrystal blue, Shiva ice, Ramuh violet, Bahamut aether, a touch of magenta,
+     Garuda green, Ramuh violet. Mostly as gradient text and soft light inside tiles.
+   Type: SF Pro on Apple devices, Inter elsewhere. */
+:root {
+  --black: #000;
+  --grey-band: #0b0b0d;     /* alternate section background */
+  --tile: #161618;          /* tile on black */
+  --tile-on-grey: #1c1c1f;  /* tile on the grey band */
+  --text: #f5f5f7;
+  --text-soft: #d2d2d7;
+  --text-muted: #86868b;
+  --aether: #b7a8ff;
+  --violet: #7a5cff;
+  --eikon-magenta: #ff4fb4;
+  --crystal: #3fb6ff;
+  --shiva: #a9e4ff;
+  --garuda: #3ee6a8;
+  --ramuh: #8a7dff;
+  /* legacy names used below */
+  --red: var(--violet);
+  --pink: var(--eikon-magenta);
+  --magenta: var(--ramuh);
+  --blue: var(--crystal);
+  --font: 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, var(--font-inter), 'Helvetica Neue',
+    sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 19px;
+  line-height: 1.47;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 8px; }
+p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { margin: 0; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: 22px; padding-right: 22px; }
+.center { text-align: center; }
+.muted { color: var(--text-muted); }
+
+/* Gradient accents (FFXVI fire, crystal, magic) */
+.grad-fire, .grad-crystal, .grad-magenta {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.grad-fire { background-image: linear-gradient(90deg, var(--shiva) 0%, var(--aether) 45%, #c98bff 80%, var(--eikon-magenta) 100%); }
+.grad-crystal { background-image: linear-gradient(90deg, var(--shiva) 0%, var(--crystal) 50%, var(--ramuh) 100%); }
+.grad-magenta { background-image: linear-gradient(90deg, var(--garuda), var(--crystal)); }
+
+/* Sections */
+/* Spacing scale: sections 112 (72 on phones); headline → lede 16; headline/lede → content 48; content → closing line 40. */
+.section { padding: 112px 0; }
+.section-tight { padding: 88px 0; }
+@media (max-width: 640px) { .section { padding: 72px 0; } .section-tight { padding: 64px 0; } }
+.section-black { background: var(--black); }
+.section-grey { background: var(--grey-band); }
+.section-grey .tile { background: var(--tile-on-grey); }
+
+/* Headlines */
+.h2 {
+  margin: 0 auto 48px;
+  max-width: 860px;
+  font-size: clamp(34px, 5vw, 54px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+.h2:has(+ .section-lede) { margin-bottom: 16px; }
+.h2-small { font-size: clamp(28px, 3.6vw, 40px); margin-bottom: 24px; }
+.section-lede { margin: 0 auto 48px; max-width: 640px; font-size: 21px; font-weight: 400; line-height: 1.4; color: var(--text-muted); }
+.section-close { margin: 40px auto 0; max-width: 680px; font-size: 17px; color: var(--text-muted); }
+
+/* Buttons: borderless pills */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 980px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+.btn:hover { text-decoration: none; filter: brightness(1.1); }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: linear-gradient(90deg, #2f7dff 0%, var(--violet) 60%, #a35cff 100%); color: #fff; font-weight: 600; }
+.btn-primary:hover { color: #fff; }
+.btn-sm { min-height: 34px; padding: 0 16px; font-size: 14px; }
+.btn-lg { min-height: 56px; padding: 0 34px; font-size: 19px; }
+.text-link { display: inline-flex; align-items: center; gap: 4px; font-size: 19px; color: var(--aether); }
+
+/* Header: slim, translucent, Apple-style */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.72);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+.header-row { min-height: 52px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 8px; padding-bottom: 8px; }
+.logo { font-family: var(--font-pixel), monospace; font-size: 12px; line-height: 1.6; color: var(--text); }
+.logo:hover { text-decoration: none; }
+.logo .lime, .logo-small .lime { color: var(--pink); }
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 13px; }
+.nav-link { color: var(--text-soft); }
+.nav-link:hover { color: var(--text); text-decoration: none; }
+@media (max-width: 640px) { .nav-link { display: none; } }
+
+/* Hero */
+.hero {
+  padding: 88px 0 0;
+  background:
+    radial-gradient(900px 500px at 50% 105%, rgba(122, 92, 255, 0.24), transparent 70%),
+    radial-gradient(700px 420px at 85% 70%, rgba(63, 182, 255, 0.16), transparent 70%),
+    radial-gradient(700px 420px at 15% 70%, rgba(63, 182, 255, 0.14), transparent 70%),
+    var(--black);
+  overflow: hidden;
+}
+.hero-inner { text-align: center; }
+.hero-title {
+  margin: 0 auto;
+  max-width: 900px;
+  font-size: clamp(42px, 7vw, 80px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.hero-lede { margin: 20px auto 0; max-width: 620px; font-size: clamp(19px, 2.2vw, 23px); font-weight: 400; line-height: 1.4; color: var(--text-muted); }
+.hero-ctas { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: center; }
+.hero-meta { margin-top: 16px; font-size: 14px; color: var(--text-muted); }
+
+/* The game as the hero's product shot */
+.court {
+  position: relative;
+  margin: 64px auto 0;
+  max-width: 880px;
+  aspect-ratio: 16 / 8;
+  border-radius: 28px 28px 0 0;
+  background:
+    radial-gradient(60% 70% at 50% 40%, rgba(63, 182, 255, 0.10), transparent 70%),
+    linear-gradient(180deg, #121216 0%, #050507 100%);
+  box-shadow: 0 -30px 120px -40px rgba(122, 92, 255, 0.45);
+  overflow: hidden;
+}
+.court-net { position: absolute; left: 50%; top: 8%; bottom: 0; width: 0; border-left: 3px dashed rgba(255, 255, 255, 0.12); }
+.paddle { position: absolute; width: 2.2%; height: 30%; border-radius: 6px; }
+.paddle-left { left: 6%; top: 24%; background: linear-gradient(180deg, var(--shiva), var(--crystal)); box-shadow: 0 0 24px rgba(63, 182, 255, 0.6); }
+.paddle-right { right: 6%; top: 52%; background: linear-gradient(180deg, var(--aether), var(--violet)); box-shadow: 0 0 24px rgba(122, 92, 255, 0.6); }
+.ball { position: absolute; left: 63%; top: 42%; width: 3.2%; aspect-ratio: 1; border-radius: 3px; background: var(--eikon-magenta); box-shadow: 0 0 28px rgba(255, 79, 180, 0.85); }
+.court-score {
+  position: absolute;
+  inset: 7% 0 auto;
+  display: flex;
+  justify-content: space-around;
+  font-family: var(--font-pixel), monospace;
+  font-size: clamp(24px, 4vw, 40px);
+  color: rgba(255, 255, 255, 0.16);
+}
+
+/* Tiles and bento grids */
+.bento { display: grid; gap: 20px; }
+.bento-2 { grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); }
+.bento-4 { grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
+/* Two wide tiles on top, four below. */
+.bento-skills { grid-template-columns: repeat(12, 1fr); }
+.bento-skills .tile { grid-column: span 3; }
+.bento-skills .tile-wide { grid-column: span 6; min-height: 220px; }
+@media (max-width: 1000px) {
+  .bento-skills .tile { grid-column: span 6; }
+  .bento-skills .tile-wide { grid-column: span 12; min-height: 0; }
+}
+@media (max-width: 640px) {
+  .bento-skills { grid-template-columns: 1fr; }
+  .bento-skills .tile, .bento-skills .tile-wide { grid-column: auto; min-height: 0; }
+}
+.tile {
+  position: relative;
+  background: var(--tile);
+  border-radius: 28px;
+  padding: 36px;
+  overflow: hidden;
+}
+.tile-title { font-size: 26px; font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; }
+.tile-body { margin-top: 10px; font-size: 17px; color: var(--text-muted); }
+.tile-kicker { font-size: 21px; font-weight: 500; margin-bottom: 20px; }
+.tile-list { display: grid; gap: 12px; font-size: 19px; line-height: 1.4; }
+.tile-plain .tile-list { color: var(--text-muted); }
+.tile-glow-magenta { background: radial-gradient(120% 90% at 100% 0%, rgba(62, 230, 168, 0.14), transparent 60%), var(--tile); }
+.bento-skills .tile-wide:first-child { background: radial-gradient(100% 120% at 0% 100%, rgba(255, 79, 180, 0.14), transparent 60%), var(--tile); }
+.bento-skills .tile-wide:nth-child(2) { background: radial-gradient(100% 120% at 100% 100%, rgba(63, 182, 255, 0.18), transparent 60%), var(--tile); }
+
+/* Takeaway tiles: one statement each, a single colour of light per tile */
+.tile-sm { min-height: 180px; display: flex; align-items: flex-end; }
+.tile-statement { font-size: 19px; line-height: 1.3; color: var(--text-muted); }
+.tile-statement b { display: block; margin-bottom: 2px; font-size: 26px; font-weight: 500; letter-spacing: -0.02em; color: var(--text); }
+/* One Eikon per tile: Phoenix, Shiva, Garuda, Ramuh */
+.tile-accent-0 { background: radial-gradient(130% 110% at 0% 0%, rgba(122, 92, 255, 0.42), transparent 62%), var(--tile); }
+.tile-accent-1 { background: radial-gradient(130% 110% at 100% 0%, rgba(169, 228, 255, 0.30), transparent 62%), var(--tile); }
+.tile-accent-2 { background: radial-gradient(130% 110% at 0% 100%, rgba(63, 182, 255, 0.36), transparent 62%), var(--tile); }
+.tile-accent-3 { background: radial-gradient(130% 110% at 100% 100%, rgba(183, 168, 255, 0.34), transparent 60%), radial-gradient(80% 60% at 100% 100%, rgba(255, 79, 180, 0.14), transparent 70%), var(--tile); }
+
+/* Steps (How it works, House rules): open columns, no containers */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 40px 32px; }
+.step-num {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 56px;
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background-image: linear-gradient(180deg, var(--shiva), var(--crystal) 55%, var(--ramuh));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.step-title { font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; }
+.step-body { margin-top: 8px; font-size: 17px; color: var(--text-muted); }
+
+/* Schedule */
+.week .tile-title { margin-bottom: 20px; }
+.week-lime .tile-title { color: var(--crystal); }
+.week-pink .tile-title { color: var(--aether); }
+.week-lime { background: radial-gradient(120% 80% at 0% 0%, rgba(63, 182, 255, 0.14), transparent 60%), var(--tile); }
+.week-pink { background: radial-gradient(120% 80% at 100% 0%, rgba(122, 92, 255, 0.16), transparent 60%), var(--tile); }
+.day { display: flex; gap: 16px; padding: 10px 0; font-size: 17px; }
+.day-name { width: 96px; flex: none; color: var(--text-muted); }
+.day-what { color: var(--text); }
+.day b { font-weight: 500; }
+
+/* Tools */
+.tools { max-width: 760px; margin: 0 auto; font-size: 19px; line-height: 1.7; color: var(--text-muted); }
+.dot { color: var(--text-muted); }
+
+/* Included + price: one wide tile */
+.tile-split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: center;
+  padding: 48px;
+  background:
+    radial-gradient(70% 120% at 100% 50%, rgba(63, 182, 255, 0.26), transparent 65%),
+    var(--tile);
+}
+.included-list { flex: 999 1 380px; display: grid; gap: 14px; font-size: 19px; line-height: 1.4; color: var(--text-soft); }
+.price-block { flex: 1 1 260px; text-align: center; }
+.price-label { font-size: 17px; }
+.price { margin-top: 4px; font-size: 88px; font-weight: 300; line-height: 1; letter-spacing: -0.04em; }
+.price-note { margin: 12px 0 24px; font-size: 17px; color: var(--text-muted); }
+.price-fine { margin-top: 16px; font-size: 14px; }
+@media (max-width: 640px) { .tile-split { padding: 32px; } .tile { padding: 32px; } }
+
+/* FAQ */
+.faq { max-width: 760px; }
+.faq-item { padding: 20px 0; }
+.faq-item + .faq-item { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+.faq-q { font-size: 19px; font-weight: 500; letter-spacing: -0.01em; }
+.faq-a { margin-top: 4px; font-size: 17px; color: var(--text-muted); }
+
+/* Register */
+.register {
+  padding: 144px 0 160px;
+  background:
+    radial-gradient(800px 420px at 50% 100%, rgba(122, 92, 255, 0.22), transparent 70%),
+    radial-gradient(500px 300px at 50% 100%, rgba(255, 79, 180, 0.12), transparent 70%),
+    var(--black);
+}
+.register-title { margin: 0 auto; max-width: 860px; font-size: clamp(38px, 6vw, 68px); font-weight: 500; line-height: 1.06; letter-spacing: -0.03em; }
+.register-lede { margin: 16px auto 0; font-size: 21px; color: var(--text-muted); }
+.register-cta { margin-top: 32px; }
+
+/* Footer */
+.site-footer { background: var(--grey-band); }
+.footer-row { padding-top: 28px; padding-bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--text-muted); }
+.logo-small { font-family: var(--font-pixel), monospace; font-size: 11px; color: var(--text); }
+
+/* FFXVI touches */
+/* A small crystal with fading rules sits above each centred section headline, like the game's menu flourishes. */
+.h2.center::before,
+.register-title::before {
+  content: '';
+  display: block;
+  width: 180px;
+  height: 9px;
+  margin: 0 auto 28px;
+  background:
+    linear-gradient(45deg, transparent 46%, var(--shiva) 47% 53%, transparent 54%) center / 9px 9px no-repeat,
+    linear-gradient(-45deg, transparent 46%, var(--shiva) 47% 53%, transparent 54%) center / 9px 9px no-repeat,
+    radial-gradient(circle, rgba(169, 228, 255, 0.9) 0 2px, transparent 3px) center / 9px 9px no-repeat,
+    linear-gradient(90deg, transparent, rgba(169, 228, 255, 0.55) 40%, transparent 47%, transparent 53%, rgba(169, 228, 255, 0.55) 60%, transparent) center / 100% 1px no-repeat;
+}
+/* Roman numerals for the four steps, set thin like the XVI in the logo. */
+.step-num { font-family: var(--font-ff), Georgia, serif; font-weight: 500; letter-spacing: 0.02em; }
+/* Logo accent in Bahamut aether */
+.logo .lime, .logo-small .lime { color: var(--aether); }
+
+/* Final Fantasy-style headlines: Cinzel (Trajan-like). It is wide, so sizes come down a touch
+   and tracking opens up instead of tightening. */
+.hero-title, .h2, .register-title {
+  font-family: var(--font-ff), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.hero-title { font-size: clamp(36px, 5.6vw, 68px); line-height: 1.12; }
+.h2 { font-size: clamp(28px, 4vw, 48px); line-height: 1.15; }
+.register-title { font-size: clamp(32px, 5vw, 58px); line-height: 1.12; }
+.nowrap { white-space: nowrap; }

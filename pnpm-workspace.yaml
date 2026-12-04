@@ -1,0 +1,10 @@
+# Supply-chain guard: only install package versions that have been public for 7+ days.
+minimumReleaseAge: 10080
+# Exception (OK'd 2026-12-04): Next 16.5.0 was 2 days old when adopted.
+# Remove these lines after 2026-12-09, once it clears the 7-day window.
+# sharp is only used by next/image optimisation, which this site doesn't use. Skip it.
+ignoredOptionalDependencies:
+  - sharp
+minimumReleaseAgeExclude:
+  - next
+  - '@next/*'
