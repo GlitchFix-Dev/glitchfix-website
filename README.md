@@ -5,7 +5,7 @@ Glitchfix's landing page - a place for builder to create, learn and showcase awe
 
 A Next.js app (App Router, plain JavaScript):
 
-- `app/page.js` is the whole landing page. Placeholders still to fill in (Hop link, Discord link, dates, hours, seat count) are constants at the top.
+- `app/page.js` is the whole landing page. The links and the dates are constants at the top. Dates stay TBD until enough people sign up; seat availability is tracked on Hop.
 - `app/globals.css` holds the styles and the GlitchFix palette.
 - `app/layout.js` loads the fonts (self-hosted at build time by `next/font`, so visitors never call Google) and the effects script.
 - `public/spellcasts.js` adds the micro-effects. It's a copy of Spellcasts v1.1, recoloured to the GlitchFix lime and pink. Effects go on clickable things only, via `data-spell` (on click) and `data-spell-hover` (on hover). The comment at the top of the file lists every spell. Visitors who turn on reduced motion get no effects.

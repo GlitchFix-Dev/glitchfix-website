@@ -11,10 +11,8 @@
 
 const HOP_URL = 'https://hop.designbuddies.community/group-sessions/b5de26a3-4bd3-44d9-80d5-dbcec1ede15d';
 const DISCORD_URL = 'https://discord.gg/pFPkVTbEX';
-// TODO: replace these placeholders before launch.
-// Dates are set once enough people have signed up. When they're known, replace DATES with e.g. 'March 6 – 20'.
+// TODO before launch: dates are set once enough people have signed up. When they're known, replace DATES with e.g. 'March 6 – 20'.
 const DATES = 'Dates announced once the jam fills';
-const SEAT_COUNT = '[seat count]';
 const RULES_URL = 'https://www.figma.com/board/EOgLyfbtTzPOsXPRhsDCxA/Game-Jam?node-id=1-10';
 
 const NAV = [
@@ -314,7 +312,7 @@ export default function Home() {
                 <a href={HOP_URL} className="btn btn-primary" data-spell="phoenix" data-spell-hover="drift">
                   Register on Hop
                 </a>
-                <p className="price-fine muted">About $11 per live hour. Limited to {SEAT_COUNT} spots.</p>
+                <p className="price-fine muted">Spots are limited; <a href={HOP_URL}>see what&apos;s left on Hop</a>.</p>
               </div>
             </div>
           </div>
