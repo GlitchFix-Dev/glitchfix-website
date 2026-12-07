@@ -108,12 +108,15 @@ ul {
   color: var(--berry);
 }
 
+/* Section headings share the hero title's look: Orbitron with the crisp pixel filter and glitch letters. */
 .h2 {
   margin: 0 0 48px;
-  font-family: var(--font-display);
-  font-size: clamp(32px, 4vw, 52px);
-  line-height: 1.1;
-  font-weight: 700;
+  font-family: var(--font-orbitron), 'Orbitron', var(--font-body);
+  font-size: clamp(26px, 3.2vw, 42px);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  font-weight: 800;
+  filter: url(#pixel-fine);
 }
 .h2-tight {
   margin-bottom: 16px;
@@ -147,6 +150,15 @@ ul {
   font-weight: 700;
   font-size: 18px;
   text-decoration: none;
+}
+.btn-primary,
+.btn-outline,
+.btn-dark {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 }
 .btn-primary {
   background: var(--lime);
@@ -186,6 +198,56 @@ ul {
   color: var(--text);
 }
 
+/* Buttons glow when the cursor is over them (mouse devices only). */
+@media (hover: hover) {
+  .btn-primary:hover {
+    box-shadow:
+      0 0 0 2px rgba(198, 244, 50, 0.35),
+      0 0 22px rgba(198, 244, 50, 0.55),
+      0 0 56px rgba(198, 244, 50, 0.25);
+    transform: translateY(-2px);
+  }
+  /* Outline button: the lime border lights up inside and out. */
+  .btn-outline:hover {
+    box-shadow:
+      0 0 18px rgba(198, 244, 50, 0.45),
+      0 0 48px rgba(198, 244, 50, 0.18),
+      inset 0 0 14px rgba(198, 244, 50, 0.22);
+    transform: translateY(-2px);
+  }
+  /* Dark button sits on the lime price card, so a lime halo would vanish: it gets a lime inner
+     glow and a dark halo that reads against the lime instead. */
+  .btn-dark:hover {
+    box-shadow:
+      inset 0 0 0 2px rgba(198, 244, 50, 0.55),
+      inset 0 0 18px rgba(198, 244, 50, 0.3),
+      0 0 0 3px rgba(20, 18, 31, 0.25),
+      0 8px 28px rgba(20, 18, 31, 0.45);
+    transform: translateY(-2px);
+  }
+}
+.btn-primary:focus-visible,
+.btn-outline:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px var(--night),
+    0 0 0 5px var(--lime),
+    0 0 22px rgba(198, 244, 50, 0.55);
+}
+.btn-dark:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px var(--lime),
+    0 0 0 5px var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary,
+  .btn-outline,
+  .btn-dark {
+    transform: none !important;
+  }
+}
+
 /* Square pixel bullet */
 .bullet {
   flex: none;
@@ -214,6 +276,51 @@ ul {
   color: var(--text);
   text-decoration: none;
   line-height: 1.6;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-glitch {
+  position: relative;
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  color: var(--lime);
+  animation: glitch-jolt 4s steps(1, end) infinite;
+  animation-delay: 0.6s;
+}
+.logo-mark {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.logo-ghost {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.logo-ghost-lime {
+  color: var(--lime);
+  animation: glitch-top 4s steps(1, end) infinite;
+  animation-delay: 0.6s;
+}
+.logo-ghost-pink {
+  color: var(--pink);
+  animation: glitch-bottom 4s steps(1, end) infinite;
+  animation-delay: 0.6s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-glitch,
+  .logo-ghost {
+    animation: none;
+  }
+  .logo-ghost-pink {
+    opacity: 1;
+    clip-path: inset(48% 0 30% 0);
+    transform: translateX(3px);
+  }
 }
 .logo:hover {
   color: var(--text);
@@ -228,9 +335,19 @@ ul {
 .nav-link {
   color: var(--text-soft);
   text-decoration: none;
+  transition:
+    color 0.2s ease,
+    text-shadow 0.25s ease;
 }
-.nav-link:hover {
-  color: var(--lime);
+/* Header links glow pink (the ball's colour) on hover or keyboard focus. */
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.laser-firing {
+  color: var(--pink);
+  text-shadow:
+    0 0 6px rgba(255, 77, 141, 0.8),
+    0 0 18px rgba(255, 77, 141, 0.5),
+    0 0 36px rgba(255, 77, 141, 0.25);
 }
 
 /* Hero */
@@ -250,11 +367,75 @@ ul {
   margin-bottom: 20px;
 }
 .hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(44px, 6vw, 80px);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  font-weight: 700;
+  font-family: var(--font-orbitron), 'Orbitron', var(--font-body);
+  font-size: clamp(36px, 4.8vw, 64px);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  font-weight: 800;
+  filter: url(#soft-pixel);
+}
+
+/* Glitched letters in the hero title: lime and pink slices that flicker in short bursts. */
+.glitch {
+  position: relative;
+  display: inline-block;
+  animation: glitch-jolt 4s steps(1, end) infinite;
+  animation-delay: var(--glitch-delay, 0s);
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text) / '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.glitch::before {
+  color: var(--lime);
+  animation: glitch-top 4s steps(1, end) infinite;
+  animation-delay: var(--glitch-delay, 0s);
+}
+.glitch::after {
+  color: var(--pink);
+  animation: glitch-bottom 4s steps(1, end) infinite;
+  animation-delay: var(--glitch-delay, 0s);
+}
+@keyframes glitch-jolt {
+  0%, 84%, 100% { transform: none; }
+  86% { transform: translateX(-2px) skewX(-8deg); }
+  90% { transform: translateX(2px); }
+  94% { transform: none; }
+  96% { transform: translateX(-1px) skewX(4deg); }
+}
+@keyframes glitch-top {
+  0%, 84%, 100% { opacity: 0; }
+  85% { opacity: 1; clip-path: inset(10% 0 62% 0); transform: translate(-5px, -1px); }
+  88% { opacity: 1; clip-path: inset(48% 0 30% 0); transform: translate(4px, 0); }
+  91% { opacity: 1; clip-path: inset(5% 0 80% 0); transform: translate(-3px, 1px); }
+  93% { opacity: 0; }
+  96% { opacity: 1; clip-path: inset(60% 0 15% 0); transform: translate(3px, 0); }
+  98% { opacity: 0; }
+}
+@keyframes glitch-bottom {
+  0%, 84%, 100% { opacity: 0; }
+  86% { opacity: 1; clip-path: inset(65% 0 8% 0); transform: translate(5px, 1px); }
+  89% { opacity: 1; clip-path: inset(25% 0 55% 0); transform: translate(-4px, 0); }
+  92% { opacity: 0; }
+  95% { opacity: 1; clip-path: inset(78% 0 2% 0); transform: translate(-3px, 0); }
+  97% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Keep a still glitch: one offset slice per letter, no flicker. */
+  .glitch,
+  .glitch::before,
+  .glitch::after {
+    animation: none;
+  }
+  .glitch::before {
+    opacity: 1;
+    clip-path: inset(48% 0 30% 0);
+    transform: translateX(4px);
+  }
 }
 .hero-lede {
   margin-top: 28px;
@@ -301,49 +482,275 @@ ul {
   border: 2px solid var(--line);
   border-radius: 24px;
   overflow: hidden;
+  touch-action: pan-y;
+  cursor: ns-resize;
 }
-.court-net {
+/* Alien shoot mini-game (see Court.js). The canvas draws the aliens; the level bar and banners are text. */
+.alien-court {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.alien-canvas {
   position: absolute;
-  left: 50%;
-  top: 24px;
-  bottom: 24px;
-  width: 0;
-  border-left: 4px dashed var(--line);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
 }
-.paddle {
+.alien-hud {
   position: absolute;
-  width: 18px;
-  height: 120px;
-  background: var(--lime);
-  border-radius: 4px;
+  left: 18px;
+  right: 18px;
+  top: 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--score);
 }
-.paddle-left {
-  left: 32px;
-  top: 80px;
+.alien-level {
+  color: var(--lime);
 }
-.paddle-right {
-  right: 32px;
-  top: 190px;
+.alien-lives {
+  display: flex;
+  gap: 3px;
+  color: var(--line);
 }
-.ball {
+.alien-lives .on {
+  color: var(--pink);
+  filter: drop-shadow(0 0 3px rgba(255, 77, 141, 0.7));
+}
+.alien-lives svg {
+  display: block;
+  width: 11px;
+  height: 11px;
+}
+/* A quick pink flash around the court when an alien shot hits you. */
+.alien-court.is-hit {
+  animation: alien-hit 0.42s ease-out;
+}
+@keyframes alien-hit {
+  0% { box-shadow: inset 0 0 0 3px var(--pink), inset 0 0 40px rgba(255, 77, 141, 0.55), 0 0 30px rgba(255, 77, 141, 0.5); }
+  100% { box-shadow: var(--glass-highlight), 0 12px 32px rgba(0, 0, 0, 0.22); }
+}
+.alien-time {
+  color: var(--text);
+}
+.alien-time.is-urgent {
+  color: var(--pink);
+  animation: alien-urgent 0.5s steps(1, end) infinite;
+}
+@keyframes alien-urgent {
+  50% { opacity: 0.35; }
+}
+/* Goal tracker down the right side: hits so far, then one square per alien needed. */
+.alien-goal {
   position: absolute;
-  left: 64%;
-  top: 150px;
+  right: 10px;
+  top: 52px;
+  bottom: 48px;
+  z-index: 1;
+  width: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: 8px;
+  border-left: 2px dashed var(--line);
+  pointer-events: none;
+  font-family: var(--font-pixel);
+  line-height: 1.6;
+  color: var(--score);
+}
+.alien-goal-label {
+  font-size: 7px;
+  text-transform: uppercase;
+}
+.alien-goal-count {
+  font-size: 8px;
+  color: var(--text);
+}
+.alien-goal-pips {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  margin-top: 4px;
+}
+.alien-goal-pips i {
+  width: 10px;
+  height: 10px;
+  background: var(--line);
+}
+.alien-goal-pips i.on {
+  background: var(--pink);
+  box-shadow: 0 0 6px rgba(255, 77, 141, 0.7);
+}
+/* Pause and stop, bottom-left while a level is running. */
+.alien-controls {
+  position: absolute;
+  left: 12px;
+  bottom: 9px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+}
+.alien-icon-btn {
   width: 26px;
   height: 26px;
-  background: var(--pink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  background: rgba(20, 18, 31, 0.7);
+  color: var(--text);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.court-score {
+.alien-icon-btn:hover:not(:disabled),
+.alien-icon-btn:focus-visible {
+  outline: none;
+  color: var(--lime);
+  border-color: var(--lime);
+  box-shadow: 0 0 12px rgba(198, 244, 50, 0.35);
+}
+.alien-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.alien-end-paused .alien-end-title,
+.alien-end-stopped .alien-end-title {
+  color: var(--text);
+  text-shadow: 0 0 10px rgba(243, 240, 232, 0.5);
+}
+/* Win and lose screens. */
+.alien-end {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: rgba(20, 18, 31, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: alien-end-in 0.35s steps(3, end);
+}
+@keyframes alien-end-in {
+  from { opacity: 0; }
+}
+.alien-end p {
+  margin: 0;
+}
+.alien-end-title {
+  font-family: var(--font-pixel);
+  font-size: 24px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.alien-end-lose .alien-end-title {
+  color: var(--pink);
+  text-shadow: 0 0 10px rgba(255, 77, 141, 0.8), 0 0 28px rgba(255, 77, 141, 0.4);
+}
+.alien-end-win .alien-end-title {
+  color: var(--lime);
+  text-shadow: 0 0 10px rgba(198, 244, 50, 0.8), 0 0 28px rgba(198, 244, 50, 0.4);
+}
+.alien-end-meta {
+  font-size: 15px;
+  color: var(--text-soft);
+}
+.alien-end-actions {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.alien-btn {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font: 700 15px var(--font-body);
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.alien-btn-main {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--ink);
+}
+.alien-btn:hover,
+.alien-btn:focus-visible {
+  outline: none;
+  border-color: var(--lime);
+  box-shadow: 0 0 0 1px rgba(198, 244, 50, 0.4), 0 0 18px rgba(198, 244, 50, 0.35);
+}
+.alien-banner,
+.alien-hint {
   position: absolute;
   left: 0;
   right: 0;
-  top: 28px;
-  display: flex;
-  justify-content: space-around;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  pointer-events: none;
   font-family: var(--font-pixel);
-  font-size: 40px;
-  color: var(--score);
+  text-transform: uppercase;
   line-height: 1.6;
+}
+.alien-banner {
+  top: 44%;
+  padding-right: 34px;
+  font-size: 18px;
+  color: var(--pink);
+  text-shadow:
+    0 0 8px rgba(255, 77, 141, 0.9),
+    0 0 24px rgba(255, 77, 141, 0.5);
+  animation: alien-banner 1.4s steps(1, end) forwards;
+}
+@keyframes alien-banner {
+  0%, 20%, 40% { opacity: 1; }
+  10%, 30% { opacity: 0; }
+  85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.alien-hint {
+  bottom: 58px;
+  padding-right: 34px;
+  font-size: 10px;
+  color: var(--text-muted);
+  animation: alien-hint 1.2s steps(1, end) infinite;
+}
+@keyframes alien-hint {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alien-banner,
+  .alien-hint,
+  .alien-time.is-urgent,
+  .alien-end {
+    animation: none;
+  }
+}
+/* The pixel arrow hides over the game; the canvas draws a crosshair instead. */
+.pixel-cursor.is-visible.is-hidden {
+  opacity: 0;
 }
 
 /* Bands */
@@ -424,6 +831,64 @@ ul {
 .grid-levels {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
+/* Game plan ladder: Level 1 sits lowest on the left, each level steps up to Level 4 on the right. */
+#how .grid-levels {
+  position: relative;
+  --rise: 56px;
+}
+@media (min-width: 900px) {
+  #how .grid-levels {
+    grid-template-columns: repeat(4, 1fr);
+    align-items: start;
+    padding-top: 20px;
+  }
+  #how .grid-levels > .card:nth-child(1) { margin-top: calc(var(--rise) * 3); }
+  #how .grid-levels > .card:nth-child(2) { margin-top: calc(var(--rise) * 2); }
+  #how .grid-levels > .card:nth-child(3) { margin-top: var(--rise); }
+}
+#how .grid-levels > .card {
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.45s ease,
+    transform 0.35s ease;
+}
+#how .grid-levels .card-num {
+  transition: color 0.35s ease, text-shadow 0.35s ease;
+}
+/* A level the ladder laser has reached glows pink. */
+#how .grid-levels > .card.level-up {
+  border-color: var(--pink);
+  box-shadow:
+    0 0 0 1px rgba(255, 77, 141, 0.45),
+    0 0 22px rgba(255, 77, 141, 0.4),
+    0 0 48px rgba(255, 77, 141, 0.2);
+  transform: translateY(-3px);
+}
+#how .grid-levels > .card.level-up .card-num {
+  color: var(--pink);
+  text-shadow: 0 0 8px rgba(255, 77, 141, 0.8);
+}
+.ladder-bolt {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 34px;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 100% 50%;
+  background: linear-gradient(to right, rgba(255, 77, 141, 0) 0%, var(--pink) 55%, #fff 100%);
+  box-shadow:
+    0 0 6px var(--pink),
+    0 0 14px rgba(255, 77, 141, 0.7);
+}
+.laser-burst.ladder-fx {
+  position: absolute;
+  z-index: 2;
+}
 .grid-weeks {
   grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
   gap: 32px;
@@ -435,6 +900,28 @@ ul {
 }
 .card-night {
   background: var(--night);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+/* Skill cards glow lime when the cursor is over them (mouse devices only). */
+@media (hover: hover) {
+  .card-night:hover {
+    border-color: var(--lime);
+    box-shadow:
+      0 0 0 1px rgba(198, 244, 50, 0.35),
+      0 0 24px rgba(198, 244, 50, 0.28),
+      0 0 64px rgba(198, 244, 50, 0.12),
+      inset 0 0 24px rgba(198, 244, 50, 0.06);
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-night,
+  .card-night:hover {
+    transform: none;
+  }
 }
 .card-raised {
   background: var(--night-card);
@@ -502,7 +989,7 @@ ul {
 /* Tools */
 .h2-loadout {
   margin-bottom: 40px;
-  font-size: clamp(28px, 3.4vw, 44px);
+  font-size: clamp(24px, 2.8vw, 36px);
 }
 .chips {
   display: flex;
@@ -561,11 +1048,14 @@ ul {
   text-transform: uppercase;
   line-height: 1.6;
 }
+/* Same look as the section headings: Orbitron with the crisp pixel filter. */
 .price {
-  font-family: var(--font-display);
-  font-size: 72px;
-  font-weight: 700;
+  font-family: var(--font-orbitron), sans-serif;
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
   line-height: 1;
+  filter: url(#pixel-fine);
 }
 .price-note {
   margin: 12px 0 28px;
@@ -627,10 +1117,12 @@ ul {
 .register-title {
   margin: 0 auto;
   max-width: 860px;
-  font-family: var(--font-display);
-  font-size: clamp(36px, 5vw, 64px);
-  line-height: 1.05;
-  font-weight: 700;
+  font-family: var(--font-orbitron), 'Orbitron', var(--font-body);
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  font-weight: 800;
+  filter: url(#pixel-fine);
 }
 .register-lede {
   margin: 24px auto 0;
@@ -662,4 +1154,304 @@ ul {
   font-family: var(--font-pixel);
   color: var(--text);
   line-height: 1.6;
+}
+
+/* Pixel cursor (see PixelCursor.js). The normal cursor is hidden only once the pixel one is moving. */
+html.has-pixel-cursor,
+html.has-pixel-cursor * {
+  cursor: none !important;
+}
+.pixel-cursor {
+  --cursor-fill: var(--cream);
+  --cursor-outline: var(--ink);
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  width: 20px;
+  height: 32px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  will-change: transform;
+}
+.pixel-cursor.is-visible {
+  opacity: 1;
+}
+.pixel-cursor.is-active {
+  --cursor-fill: var(--lime);
+}
+.pixel-cursor svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pixel-cursor-ghost {
+  opacity: 0;
+}
+.pixel-cursor-lime {
+  color: var(--lime);
+  animation: cursor-glitch-lime 2.6s steps(1, end) infinite;
+}
+.pixel-cursor-pink {
+  color: var(--pink);
+  animation: cursor-glitch-pink 2.6s steps(1, end) infinite;
+}
+.pixel-cursor-main {
+  animation: cursor-glitch-main 2.6s steps(1, end) infinite;
+}
+.pixel-cursor.is-clicking .pixel-cursor-lime {
+  animation: cursor-click-lime 0.32s steps(1, end);
+}
+.pixel-cursor.is-clicking .pixel-cursor-pink {
+  animation: cursor-click-pink 0.32s steps(1, end);
+}
+.pixel-cursor.is-clicking .pixel-cursor-main {
+  animation: cursor-click-main 0.32s steps(1, end);
+}
+@keyframes cursor-glitch-main {
+  0%, 82%, 100% { transform: none; clip-path: none; }
+  84% { transform: translateX(2px); clip-path: inset(0 0 55% 0); }
+  87% { transform: translateX(-2px); clip-path: inset(30% 0 0 0); }
+  90% { transform: none; clip-path: none; }
+  93% { transform: translateX(3px); clip-path: inset(50% 0 20% 0); }
+  95% { transform: none; clip-path: none; }
+}
+@keyframes cursor-glitch-lime {
+  0%, 82%, 100% { opacity: 0; }
+  83% { opacity: 0.9; transform: translate(-4px, 0); clip-path: inset(10% 0 60% 0); }
+  86% { opacity: 0.9; transform: translate(3px, 2px); clip-path: inset(55% 0 15% 0); }
+  89% { opacity: 0; }
+  93% { opacity: 0.9; transform: translate(-3px, 0); clip-path: inset(30% 0 45% 0); }
+  96% { opacity: 0; }
+}
+@keyframes cursor-glitch-pink {
+  0%, 82%, 100% { opacity: 0; }
+  84% { opacity: 0.9; transform: translate(4px, 0); clip-path: inset(40% 0 30% 0); }
+  88% { opacity: 0.9; transform: translate(-3px, -2px); clip-path: inset(0 0 70% 0); }
+  91% { opacity: 0; }
+  94% { opacity: 0.9; transform: translate(4px, 2px); clip-path: inset(70% 0 0 0); }
+  97% { opacity: 0; }
+}
+@keyframes cursor-click-main {
+  0% { transform: translateX(-3px); clip-path: inset(0 0 50% 0); }
+  33% { transform: translateX(3px); clip-path: inset(40% 0 0 0); }
+  66%, 100% { transform: none; clip-path: none; }
+}
+@keyframes cursor-click-lime {
+  0% { opacity: 1; transform: translate(-5px, 0); clip-path: inset(20% 0 40% 0); }
+  50% { opacity: 1; transform: translate(4px, 2px); clip-path: inset(60% 0 0 0); }
+  100% { opacity: 0; }
+}
+@keyframes cursor-click-pink {
+  0% { opacity: 1; transform: translate(5px, -2px); clip-path: inset(0 0 60% 0); }
+  50% { opacity: 1; transform: translate(-4px, 0); clip-path: inset(35% 0 30% 0); }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Keep the pixel arrow, drop the flicker. */
+  .pixel-cursor svg,
+  .pixel-cursor.is-clicking svg {
+    animation: none !important;
+  }
+}
+
+/* Header link laser (see NavLaser.js), in the ball's pink: a short bolt that flies to the section label.
+   The script positions it; the head (right end) is the bright tip. */
+.laser-bolt {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9998;
+  width: 34px;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 2px;
+  pointer-events: none;
+  transform-origin: 100% 50%;
+  background: linear-gradient(to right, rgba(255, 77, 141, 0) 0%, var(--pink) 55%, #fff 100%);
+  box-shadow:
+    0 0 6px var(--pink),
+    0 0 14px rgba(255, 77, 141, 0.7);
+}
+/* Flash where the bolt leaves the link. */
+.laser-muzzle {
+  position: fixed;
+  left: -4px;
+  top: -4px;
+  z-index: 9998;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  background: #fff;
+  box-shadow:
+    0 0 10px var(--pink),
+    0 0 24px var(--pink);
+  animation: laser-pop 0.3s ease-out forwards;
+}
+/* Burst where the bolt hits the label. */
+.laser-burst {
+  position: fixed;
+  left: -6px;
+  top: -6px;
+  z-index: 9998;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  background: #fff;
+  box-shadow:
+    0 0 12px var(--pink),
+    0 0 28px var(--pink),
+    0 0 48px rgba(255, 77, 141, 0.5);
+  animation: laser-burst 0.4s ease-out forwards;
+}
+@keyframes laser-pop {
+  to { opacity: 0; scale: 0.3; }
+}
+@keyframes laser-burst {
+  0% { scale: 0.4; }
+  40% { scale: 1.6; opacity: 1; }
+  100% { scale: 2.4; opacity: 0; }
+}
+/* The section label the laser hits glows pink for a while, then fades back to its own colour. */
+.laser-glow {
+  animation: laser-glow 2.2s ease-out;
+}
+@keyframes laser-glow {
+  0%, 55% {
+    color: var(--pink);
+    text-shadow:
+      0 0 6px rgba(255, 77, 141, 0.9),
+      0 0 18px rgba(255, 77, 141, 0.55),
+      0 0 36px rgba(255, 77, 141, 0.3);
+  }
+  100% {}
+}
+
+/* ------------------------------------------------------------------
+   Glass finish
+   Soft lime, pink and violet light sits behind the page so the frosted,
+   see-through surfaces (header, cards, court) have something to blur,
+   and the solid buttons and price card get a glossy top sheen.
+   Everything for the effect lives in this block.
+   ------------------------------------------------------------------ */
+:root {
+  --glass-dark: rgba(36, 32, 58, 0.42);
+  --glass-dark-edge: rgba(255, 255, 255, 0.12);
+  --glass-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02) 42%, rgba(255, 255, 255, 0) 60%);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --glass-blur: blur(16px) saturate(150%);
+}
+
+body {
+  background:
+    radial-gradient(900px 600px at 8% 4%, rgba(198, 244, 50, 0.12), transparent 70%),
+    radial-gradient(800px 700px at 96% 22%, rgba(255, 77, 141, 0.13), transparent 70%),
+    radial-gradient(900px 800px at 20% 62%, rgba(124, 92, 255, 0.12), transparent 70%),
+    radial-gradient(800px 700px at 90% 88%, rgba(198, 244, 50, 0.08), transparent 70%),
+    var(--night);
+  background-attachment: fixed;
+}
+
+/* Header: frosted bar that stays on top while scrolling. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(20, 18, 31, 0.55);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+/* Dark bands go see-through so the background light carries across them. */
+.band-raised {
+  background: rgba(30, 27, 46, 0.5);
+}
+
+/* Dark glass panels. */
+.card-night,
+.card-raised,
+.court {
+  background: var(--glass-sheen), var(--glass-dark);
+  border-color: var(--glass-dark-edge);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-highlight), 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+.card-night {
+  background: var(--glass-sheen), rgba(20, 18, 31, 0.45);
+}
+
+/* Light sections: pale glass on cream with a faint wash of colour behind. */
+.light {
+  background:
+    radial-gradient(700px 420px at 12% 0%, rgba(198, 244, 50, 0.16), transparent 70%),
+    radial-gradient(700px 480px at 92% 100%, rgba(255, 77, 141, 0.1), transparent 70%),
+    var(--cream);
+}
+.card-light {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.45) 55%),
+    rgba(251, 249, 244, 0.5);
+  border-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 0 rgba(20, 18, 31, 0.04),
+    0 14px 34px rgba(58, 52, 86, 0.12);
+}
+
+/* Tool chips and the outline button: thin glass pills. */
+.chips li,
+.btn-outline {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  border-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-highlight);
+}
+
+/* Gloss: a light reflection across the top half of solid surfaces. It sits under the text. */
+.btn-primary,
+.btn-dark,
+.price-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.btn-primary::after,
+.btn-dark::after,
+.price-card::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 50% 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  border-bottom-left-radius: 50% 18%;
+  border-bottom-right-radius: 50% 18%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.08));
+}
+.btn-dark::after {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.02));
+}
+.price-card::after {
+  inset: 0 0 62% 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.04));
+}
+.btn-primary {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 0 rgba(20, 18, 31, 0.12);
+}
+.price-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -3px 0 rgba(20, 18, 31, 0.1),
+    0 18px 48px rgba(198, 244, 50, 0.18);
 }
