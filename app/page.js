@@ -1,13 +1,7 @@
 // GlitchFix.Dev AI Game Jam landing page.
-//
-// Effects come from /public/spellcasts.js (see the comment at its top for every spell).
-// They only go on things you can click, so reading stays calm:
-//   warp     in-page links throw a pink blade to the section and scroll there
-//   wind     lime filaments along nav links while hovered
-//   drift    lime + pink motes drift up off the main buttons while hovered
-//   odin     pink sparks snap off the logo while hovered
-//   phoenix  every "Register on Hop" button: a ring collapses and shoots right, then Hop opens
-// Visitors who ask their device for reduced motion get no effects, and links work instantly.
+// Layout, colours and type follow the "GlitchFix.Dev AI Game Jam — Event Page" design artifact.
+// Where the artifact has placeholders ([Start date], [Hop event link], [seat count] …) this page
+// uses the real values below.
 
 const HOP_URL = 'https://hop.designbuddies.community/group-sessions/b5de26a3-4bd3-44d9-80d5-dbcec1ede15d';
 const DISCORD_URL = 'https://discord.gg/pFPkVTbEX';
@@ -23,10 +17,10 @@ const NAV = [
 ];
 
 const TAKEAWAYS = [
-  [<b key="b">A live game</b>, ' with real players'],
-  [<b key="b">Code you own</b>],
-  [<b key="b">A case study</b>, ' with real metrics'],
-  [<b key="b">Confidence</b>, ' to present your decisions'],
+  ['A live game', ' with real players'],
+  ['Code you own', ''],
+  ['A case study', ' with real metrics'],
+  ['Confidence', ' to present your decisions'],
 ];
 
 const SCHOOL_VS_JAM = [
@@ -111,21 +105,25 @@ function Logo() {
   );
 }
 
+function Bullet() {
+  return <span aria-hidden="true" className="bullet" />;
+}
+
 export default function Home() {
   return (
-    <div className="page">
+    <>
       <header className="site-header">
         <div className="wrap header-row">
-          <a href="#top" className="logo" data-spell-hover="odin">
+          <a href="#top" className="logo">
             <Logo />
           </a>
           <nav aria-label="Main" className="nav">
             {NAV.map(([href, label]) => (
-              <a key={href} href={href} className="nav-link" data-spell="warp" data-spell-hover="wind">
+              <a key={href} href={href} className="nav-link">
                 {label}
               </a>
             ))}
-            <a href={HOP_URL} className="btn btn-primary btn-sm" data-spell="phoenix" data-spell-hover="drift">
+            <a href={HOP_URL} className="btn btn-primary btn-sm">
               Register on Hop
             </a>
           </nav>
@@ -133,233 +131,196 @@ export default function Home() {
       </header>
 
       <main>
-        {/* Hero: centred headline, two actions, then the game as the "product shot". */}
-        <section id="top" className="hero">
-          <div className="wrap hero-inner">
-            <h1 className="hero-title">
-              Get the <span className="nowrap">real-world</span> experience <span className="grad-fire">that sets you apart.</span>
-            </h1>
+        <section id="top" className="wrap hero">
+          <div className="hero-copy">
+            <p className="eyebrow">A guided AI build for designers · 14 live hours</p>
+            <h1 className="hero-title">Get the real-world experience that sets you apart.</h1>
             <p className="hero-lede">
               Your pod of three ships a real video game with AI in 14 live hours. Two designers coach you. No coding
               needed.
             </p>
+            <p className="eyebrow hero-kicker">You walk away with</p>
+            <ul className="takeaways">
+              {TAKEAWAYS.map(([bold, rest]) => (
+                <li key={bold}>
+                  <Bullet />
+                  <span>
+                    <b>{bold}</b>
+                    {rest}
+                  </span>
+                </li>
+              ))}
+            </ul>
             <div className="hero-ctas">
-              <a href="#register" className="btn btn-primary" data-spell="warp" data-spell-hover="drift">
+              <a href="#register" className="btn btn-primary">
                 Save your spot
               </a>
-              <a href="#how" className="text-link" data-spell="warp" data-spell-hover="wind">
-                See how it works <span aria-hidden="true">›</span>
+              <a href="#how" className="btn btn-outline">
+                See how it works
               </a>
             </div>
-            <p className="hero-meta">
-              {DATES} · Online · 2 designer coaches
+            <p className="hero-meta">{DATES} · 14 live hours over two weeks · 2 designer coaches · Online</p>
+          </div>
+          <div aria-hidden="true" className="court">
+            <div className="court-net" />
+            <div className="paddle paddle-left" />
+            <div className="paddle paddle-right" />
+            <div className="ball" />
+            <p className="court-score">
+              3<span>2</span>
             </p>
           </div>
-          <div className="wrap">
-            <div aria-hidden="true" className="court">
-              <div className="court-net" />
-              <div className="paddle paddle-left" />
-              <div className="paddle paddle-right" />
-              <div className="ball" />
-              <p className="court-score">
-                3<span>2</span>
-              </p>
-            </div>
-          </div>
         </section>
 
-        {/* What you leave with: a row of four tiles. */}
-        <section className="section section-black">
-          <div className="wrap">
-            <h2 className="h2 center">What you walk away with.</h2>
-            <div className="bento bento-4">
-              {TAKEAWAYS.map((parts, i) => (
-                <div key={i} className={`tile tile-sm tile-accent-${i}`}>
-                  <p className="tile-statement">{parts}</p>
-                </div>
-              ))}
+        <section className="light">
+          <div className="wrap section-short">
+            <p className="eyebrow">Level up</p>
+            <h2 className="h2 vs-title">You&apos;re ready. You just need the reps.</h2>
+            <div className="vs-head">
+              <p className="vs-school">In school</p>
+              <p className="vs-jam">In the jam</p>
             </div>
-          </div>
-        </section>
-
-        {/* School vs jam: two tiles side by side. */}
-        <section className="section section-grey">
-          <div className="wrap">
-            <h2 className="h2 center">
-              You&apos;re ready. <span className="muted">You just need the reps.</span>
-            </h2>
-            <div className="bento bento-2">
-              <div className="tile tile-plain">
-                <p className="tile-kicker muted">In school</p>
-                <ul className="tile-list muted">
-                  {SCHOOL_VS_JAM.map(([school]) => (
-                    <li key={school}>{school}</li>
-                  ))}
-                </ul>
+            {SCHOOL_VS_JAM.map(([school, jam]) => (
+              <div key={school} className="vs-row">
+                <p className="vs-school">{school}</p>
+                <p className="vs-jam">{jam}</p>
               </div>
-              <div className="tile tile-glow-magenta">
-                <p className="tile-kicker grad-magenta">In the jam</p>
-                <ul className="tile-list">
-                  {SCHOOL_VS_JAM.map(([school, jam]) => (
-                    <li key={school}>{jam}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <p className="section-close center">Real stakes, real decisions, real confidence. Extra lives not included.</p>
+            ))}
+            <p className="vs-close">Real stakes, real decisions, real confidence. Extra lives not included.</p>
           </div>
         </section>
 
-        {/* Skills: a bento grid. */}
-        <section className="section section-black">
-          <div className="wrap">
-            <h2 className="h2 center">
-              Put your skills to work. <span className="grad-crystal">Build confidence fast.</span>
-            </h2>
-            <p className="section-lede center">You&apos;re already good at design. This is where you get the reps.</p>
-            <div className="bento bento-skills">
+        <section className="band-raised">
+          <div className="wrap section">
+            <p className="eyebrow">Skill tree</p>
+            <h2 className="h2 h2-tight">Put your skills to work and build confidence fast</h2>
+            <p className="lede">You&apos;re already good at design. This is where you get the reps.</p>
+            <div className="grid grid-skills">
               {SKILLS.map(([title, body], i) => (
-                <div key={title} className={`tile ${i < 2 ? 'tile-wide' : ''}`}>
-                  <h3 className="tile-title">{title}</h3>
-                  <p className="tile-body">{body}</p>
+                <div key={title} className="card card-night">
+                  <p className="card-num">{String(i + 1).padStart(2, '0')}</p>
+                  <h3 className="card-title">{title}</h3>
+                  <p className="card-body">{body}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* How it works: four steps on the grey band, no boxes. */}
-        <section id="how" className="section section-grey">
-          <div className="wrap">
-            <h2 className="h2 center">
-              Work like a real product team, <span className="grad-crystal">with you in the lead.</span>
-            </h2>
-            <ol className="steps">
-              {LEVELS.map(([title, body], i) => (
-                <li key={title}>
-                  <span className="step-num" aria-hidden="true">
-                    {['I', 'II', 'III', 'IV'][i]}
-                  </span>
-                  <h3 className="step-title">{title}</h3>
-                  <p className="step-body">{body}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="section-close center muted">
-              Never coded or shipped a product? You&apos;re in the right place. It&apos;s a guided build, not a
-              competition.
-            </p>
-          </div>
-        </section>
-
-        {/* Schedule: two tiles. */}
-        <section id="schedule" className="section section-black">
-          <div className="wrap">
-            <h2 className="h2 center">14 live hours, two sprints.</h2>
-            <p className="section-lede center muted">
-              Plus build time with your pod. Session times are set to suit everyone&apos;s time zones.
-            </p>
-            <div className="bento bento-2">
-              {WEEKS.map((week) => (
-                <div key={week.title} className={`tile week week-${week.accent}`}>
-                  <h3 className="tile-title">{week.title}</h3>
-                  {week.days.map(([day, what], i) => (
-                    <div key={i} className="day">
-                      <p className="day-name">{day}</p>
-                      <p className="day-what">{what}</p>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Tools: one quiet line. */}
-        <section className="section section-grey section-tight">
-          <div className="wrap center">
-            <h2 className="h2 h2-small">The tools real product teams use.</h2>
-            <p className="tools">
-              {TOOLS.map((tool, i) => (
-                <span key={tool}>
-                  {tool}
-                  {i < TOOLS.length - 1 && (
-                    <span className="dot" aria-hidden="true">
-                      {' '}
-                      ·{' '}
-                    </span>
-                  )}
-                </span>
-              ))}
-            </p>
-          </div>
-        </section>
-
-        {/* Included + price: one wide tile. */}
-        <section id="included" className="section section-black">
-          <div className="wrap">
-            <h2 className="h2 center">Everything you need to lead and ship.</h2>
-            <div className="tile tile-split">
-              <ul className="included-list">
-                {INCLUDED.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <div className="price-block">
-                <p className="price-label muted">Entry fee</p>
-                <p className="price grad-fire">$150</p>
-                <p className="price-note">$125 after the $25 completion rebate</p>
-                <a href={HOP_URL} className="btn btn-primary" data-spell="phoenix" data-spell-hover="drift">
-                  Register on Hop
-                </a>
-                <p className="price-fine muted">Spots are limited; <a href={HOP_URL}>see what&apos;s left on Hop</a>.</p>
+        <section id="how" className="wrap section">
+          <p className="eyebrow">Game plan</p>
+          <h2 className="h2">Work like a real product team, with you in the lead</h2>
+          <div className="grid grid-levels">
+            {LEVELS.map(([title, body], i) => (
+              <div key={title} className="card card-raised">
+                <p className="card-num">Level {i + 1}</p>
+                <h3 className="card-title">{title}</h3>
+                <p className="card-body">{body}</p>
               </div>
-            </div>
+            ))}
           </div>
+          <p className="note">
+            Never coded or shipped a product? You&apos;re in the right place. It&apos;s a guided build, not a
+            competition.
+          </p>
         </section>
 
-        {/* House rules: plain columns. */}
-        <section id="rules" className="section section-grey">
-          <div className="wrap">
-            <h2 className="h2 center">How we work together.</h2>
-            <ol className="steps steps-plain">
-              {RULES.map(([title, body]) => (
-                <li key={title}>
-                  <h3 className="step-title">{title.replace(/^\d+\.\s*/, '')}</h3>
-                  <p className="step-body">{body}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="section-close center muted">
-              By signing up, you agree to the <a href={RULES_URL}>full rules of the road</a>.
-            </p>
-          </div>
-        </section>
-
-        {/* FAQ: one narrow centred column. */}
-        <section id="faq" className="section section-black">
-          <div className="wrap faq">
-            <h2 className="h2 center">Questions you might have.</h2>
-            {FAQ.map(([q, a]) => (
-              <div key={q} className="faq-item">
-                <h3 className="faq-q">{q}</h3>
-                <p className="faq-a">{a}</p>
+        <section id="schedule" className="wrap section">
+          <p className="eyebrow">Level map</p>
+          <h2 className="h2 h2-tight">14 live hours, two sprints</h2>
+          <p className="lede lede-meta">
+            14 live hours plus build time with your pod · Session times are set to suit everyone&apos;s time zones
+          </p>
+          <div className="grid grid-weeks">
+            {WEEKS.map((week) => (
+              <div key={week.title} className="card card-raised">
+                <h3 className={`week-title week-${week.accent}`}>{week.title}</h3>
+                {week.days.map(([day, what], i) => (
+                  <div key={i} className="day">
+                    <p className="day-name">{day}</p>
+                    <p className="day-what">{what}</p>
+                  </div>
+                ))}
               </div>
             ))}
           </div>
         </section>
 
-        <section id="register" className="section register">
-          <div className="wrap center">
-            <h2 className="register-title">
-              Build like an owner. <span className="grad-fire">Talk like a peer.</span>
-            </h2>
-            <p className="register-lede">14 live hours. A real game. Real confidence.</p>
-            <div className="register-cta">
-              <a href={HOP_URL} className="btn btn-primary btn-lg" data-spell="phoenix" data-spell-hover="phoenix">
-                Register on Hop <span data-spell-arrow aria-hidden="true">→</span>
-              </a>
+        <section className="band-raised">
+          <div className="wrap section-short">
+            <p className="eyebrow">Your loadout</p>
+            <h2 className="h2 h2-loadout">The tools real product teams use</h2>
+            <ul className="chips">
+              {TOOLS.map((tool) => (
+                <li key={tool}>{tool}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="included" className="wrap section included">
+          <div className="included-copy">
+            <p className="eyebrow">Power-ups included</p>
+            <h2 className="h2">Everything you need to lead and ship</h2>
+            <ul className="included-list">
+              {INCLUDED.map((item) => (
+                <li key={item}>
+                  <Bullet />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="price-card">
+            <p className="price-label">Entry fee</p>
+            <p className="price">$150</p>
+            <p className="price-note">$125 after the $25 completion rebate</p>
+            <a href={HOP_URL} className="btn btn-dark">
+              Register on Hop
+            </a>
+            <p className="price-fine">
+              Spots are limited; <a href={HOP_URL}>see what&apos;s left on Hop</a>.
+            </p>
+          </div>
+        </section>
+
+        <section id="rules" className="light">
+          <div className="wrap section">
+            <p className="eyebrow">House rules</p>
+            <h2 className="h2">How we work together</h2>
+            <div className="grid grid-levels">
+              {RULES.map(([title, body]) => (
+                <div key={title} className="card card-light">
+                  <h3 className="card-title">{title}</h3>
+                  <p className="card-body">{body}</p>
+                </div>
+              ))}
             </div>
+            <p className="note">
+              By signing up, you agree to the <a href={RULES_URL}>full rules of the road</a>.
+            </p>
+          </div>
+        </section>
+
+        <section id="faq" className="wrap section">
+          <p className="eyebrow">Before you press start</p>
+          <h2 className="h2">Questions you might have</h2>
+          {FAQ.map(([q, a]) => (
+            <div key={q} className="faq-item">
+              <h3 className="faq-q">{q}</h3>
+              <p className="faq-a">{a}</p>
+            </div>
+          ))}
+        </section>
+
+        <section id="register" className="wrap register">
+          <p className="eyebrow">Ready? Press start</p>
+          <h2 className="register-title">Build like an owner. Talk like a peer.</h2>
+          <p className="register-lede">14 live hours. A real game. Real confidence.</p>
+          <div className="register-cta">
+            <a href={HOP_URL} className="btn btn-primary btn-lg">
+              Register on Hop
+            </a>
           </div>
         </section>
       </main>
@@ -367,19 +328,16 @@ export default function Home() {
       <footer className="site-footer">
         <div className="wrap footer-row">
           <p>
-            <span className="logo-small">
+            <span className="footer-logo">
               <Logo />
             </span>{' '}
             · A guided AI game build for designers, hosted on Hop
           </p>
           <p>
-            Questions?{' '}
-            <a href={DISCORD_URL} data-spell-hover="drift">
-              Join the Discord
-            </a>
+            Questions? <a href={DISCORD_URL}>Join the Discord</a>
           </p>
         </div>
       </footer>
-    </div>
+    </>
   );
 }
