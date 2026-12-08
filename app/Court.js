@@ -8,10 +8,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const PX = 3; // screen pixels per sprite pixel
-const HUD_H = 52; // space kept clear at the top for the status bar
-const GROUND_H = 46; // aliens stay above the dashed ground line; the pause and stop buttons sit below it
-const SIDE_W = 34; // goal column on the right
+// The view is from a ship's cockpit: a dashboard runs along the bottom and the aliens stay above it.
+const dashFor = (W, H) => Math.round(Math.min(Math.max(H * 0.2, 70), 110));
 const MAX_LEVEL = 9;
 const CLEAR_MS = 1500; // "Level clear" pause before the next level
 
@@ -48,8 +46,10 @@ const FRAMES = [
     '....KK...KK....',
   ],
 ];
-const SPRITE_W = FRAMES[0][0].length * PX;
-const SPRITE_H = FRAMES[0].length * PX;
+const SPRITE_COLS = FRAMES[0][0].length;
+const SPRITE_ROWS = FRAMES[0].length;
+// Screen pixels per sprite pixel: bigger sprites on a bigger stage.
+const pixelFor = (width) => (width >= 1100 ? 4 : 3);
 
 const goalFor = (level) => 3 + level; // aliens to hit to clear the level
 const TIME_LIMIT = 20; // seconds per level
@@ -85,6 +85,25 @@ function PixelIcon({ name }) {
   );
 }
 
+// When a game ends: join the jam (primary), learn more (scrolls to the intro below), and a small grey retry.
+function EndActions({ retryLabel, onRetry }) {
+  return (
+    <>
+      <div className="alien-end-actions">
+        <a href="#register" className="alien-btn alien-btn-main">
+          Join the jam
+        </a>
+        <a href="#intro" className="alien-btn">
+          Learn more
+        </a>
+      </div>
+      <button type="button" className="alien-retry" onClick={onRetry}>
+        {retryLabel}
+      </button>
+    </>
+  );
+}
+
 export default function Court() {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
@@ -117,6 +136,12 @@ export default function Court() {
 
     let W = 0;
     let H = 0;
+    let PX = 3;
+    let SPRITE_W = SPRITE_COLS * PX;
+    let SPRITE_H = SPRITE_ROWS * PX;
+    let scale = 1; // speeds grow with the stage so a wide screen doesn't feel slow
+    let topEdge = 52; // below the status bar
+    let rightEdge = 0; // left of the goal column
     let aliens = [];
     let bits = []; // hit and miss particles
     let bolts = []; // alien shots
@@ -130,7 +155,9 @@ export default function Court() {
     let clearTimer = 0;
     let spawnIn = 0.4;
     let stars = [];
-    let clock = 0; // seconds, drives the twinkle and the planets' drift
+    let DASH = 80; // dashboard height
+    let shakeUntil = 0; // clock time until which the cockpit shakes after a hit
+    let clock = 0; // seconds, drives the stars, radar and planets' drift
     // Game state lives here; `ui` is a copy for rendering, pushed with sync().
     const g = { ...START, levelStartScore: 0 };
     let shownSecond = TIME_LIMIT;
@@ -154,20 +181,34 @@ export default function Court() {
       canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.imageSmoothingEnabled = false;
-      // Scatter the stars again for the new size.
-      stars = Array.from({ length: Math.round((W * H) / 2600) }, () => ({
-        x: Math.floor(Math.random() * W),
-        y: Math.floor(Math.random() * (H - GROUND_H)),
-        size: Math.random() < 0.18 ? 3 : 2,
-        speed: 0.6 + Math.random() * 2.2,
-        phase: Math.random() * Math.PI * 2,
-      }));
+      PX = pixelFor(W);
+      SPRITE_W = SPRITE_COLS * PX;
+      SPRITE_H = SPRITE_ROWS * PX;
+      scale = Math.min(Math.max(W / 500, 1), 2.2);
+      const hud = wrap.querySelector('.alien-hud');
+      const goal = wrap.querySelector('.alien-goal');
+      topEdge = hud ? hud.offsetTop + hud.offsetHeight + 10 : 52;
+      rightEdge = Math.min(goal ? goal.offsetLeft - 6 : W - 38, W - Math.min(W * 0.1, 120));
+      DASH = dashFor(W, H);
+      wrap.style.setProperty('--dash-h', `${DASH}px`);
+      // Stars in 3D in front of the ship; they fly towards you and are projected onto the windscreen.
+      stars = Array.from({ length: Math.round((W * H) / 3200) }, () => newStar(Math.random()));
+    };
+
+    const newStar = (z) => ({ x: (Math.random() - 0.5) * 2, y: (Math.random() - 0.5) * 2, z: 0.05 + z * 0.95 });
+    const STAR_SPEED = 0.05; // depth per second: a slow, gentle drift so the stars don't pull focus
+
+    const moveStars = (dt) => {
+      stars.forEach((st) => {
+        st.z -= dt * STAR_SPEED;
+        if (st.z <= 0.04) Object.assign(st, newStar(1));
+      });
     };
 
     const drawPlanet = (p) => {
       const drift = (clock * 1.5) % (W + 80);
       const cx = Math.round(((p.fx * W + drift) % (W + 80)) - 40);
-      const cy = Math.round(p.fy * (H - GROUND_H));
+      const cy = Math.round(p.fy * (H - DASH));
       const s = PX;
       for (let gy = -p.r; gy <= p.r; gy++) {
         for (let gx = -p.r; gx <= p.r; gx++) {
@@ -191,34 +232,35 @@ export default function Court() {
     };
 
     const drawSky = () => {
-      stars.forEach((st) => {
-        const a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(clock * st.speed + st.phase));
-        ctx.globalAlpha = a;
-        ctx.fillStyle = C.star;
-        ctx.fillRect(st.x, st.y, st.size, st.size);
-        // The bigger stars get a small pixel sparkle when they're brightest.
-        if (st.size === 3 && a > 0.9) {
-          ctx.fillRect(st.x - 2, st.y + 1, 1, 1);
-          ctx.fillRect(st.x + 4, st.y + 1, 1, 1);
-          ctx.fillRect(st.x + 1, st.y - 2, 1, 1);
-          ctx.fillRect(st.x + 1, st.y + 4, 1, 1);
-        }
-      });
       ctx.globalAlpha = 0.7;
       PLANETS.forEach(drawPlanet);
+      // Stars drift slowly out from the middle of the windscreen; near ones are a little bigger and brighter.
+      const cx = W / 2;
+      const cy = (H - DASH) * 0.45;
+      const spread = Math.max(W, H) * 0.5;
+      ctx.fillStyle = C.star;
+      stars.forEach((st) => {
+        const x = cx + (st.x / st.z) * spread * 0.25;
+        const y = cy + (st.y / st.z) * spread * 0.25;
+        if (x < 0 || x > W || y < 0 || y > H) return;
+        const near = 1 - st.z;
+        const size = near > 0.8 ? 3 : 2;
+        ctx.globalAlpha = 0.2 + near * 0.45;
+        ctx.fillRect(Math.round(x), Math.round(y), size, size);
+      });
       ctx.globalAlpha = 1;
     };
 
-    const fieldRight = () => W - SIDE_W - 4;
+    const fieldRight = () => rightEdge;
 
     const spawn = () => {
-      const speed = speedFor(g.level) * (0.85 + Math.random() * 0.3);
+      const speed = speedFor(g.level) * scale * (0.85 + Math.random() * 0.3);
       const fromLeft = Math.random() < 0.5;
       const angle = (25 + Math.random() * 35) * (Math.PI / 180);
       const span = fieldRight();
       aliens.push({
         x: fromLeft ? 20 + Math.random() * (span * 0.35) : span * 0.55 + Math.random() * (span * 0.35) - SPRITE_W,
-        y: H - GROUND_H - SPRITE_H,
+        y: H - DASH - SPRITE_H,
         vx: Math.cos(angle) * speed * (fromLeft ? 1 : -1),
         vy: -Math.sin(angle) * speed,
         age: 0,
@@ -229,7 +271,7 @@ export default function Court() {
       });
     };
 
-    const target = () => aim || { x: fieldRight() / 2, y: H - GROUND_H - 16 };
+    const target = () => aim || { x: fieldRight() / 2, y: H - DASH - 16 };
 
     const fire = (d) => {
       const t = target();
@@ -237,13 +279,14 @@ export default function Court() {
       const sy = d.y + SPRITE_H;
       // Aim at you, a little off so a still crosshair isn't hit every time.
       const ang = Math.atan2(t.y - sy, t.x - sx) + (Math.random() - 0.5) * 0.18;
-      const sp = boltSpeedFor(g.level);
+      const sp = boltSpeedFor(g.level) * scale;
       bolts.push({ x: sx, y: sy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp });
     };
 
     const takeHit = (x, y) => {
       g.lives -= 1;
       safeUntil = clock + SAFE_MS / 1000;
+      shakeUntil = clock + 0.35;
       burst(x, y, true);
       wrap.classList.remove('is-hit');
       void wrap.offsetWidth;
@@ -263,7 +306,7 @@ export default function Court() {
       aliens.forEach((d) => {
         if (d.state === 'fly') {
           d.state = 'escape';
-          d.vy = -speedFor(g.level) * 1.2;
+          d.vy = -speedFor(g.level) * scale * 1.2;
           d.vx *= 0.4;
         }
       });
@@ -337,12 +380,189 @@ export default function Court() {
       return null;
     };
 
+    // The cockpit, drawn over the scene: window struts, glass, and the dashboard with its instruments.
+    const FRAME = '#0c0a14';
+    const FRAME_EDGE = '#2a2640';
+    const drawCockpit = () => {
+      const top = H - DASH;
+      const shoulder = Math.min(W * 0.12, 150);
+      const strutTop = Math.min(W * 0.1, 120);
+      const strutBottom = Math.min(W * 0.04, 40);
+
+      // Glass: soft reflection streaks and darker edges.
+      ctx.save();
+      ctx.globalAlpha = 0.05;
+      ctx.fillStyle = C.H;
+      ctx.beginPath();
+      ctx.moveTo(W * 0.18, 0);
+      ctx.lineTo(W * 0.26, 0);
+      ctx.lineTo(W * 0.12, top);
+      ctx.lineTo(W * 0.06, top);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(W * 0.29, 0);
+      ctx.lineTo(W * 0.31, 0);
+      ctx.lineTo(W * 0.17, top);
+      ctx.lineTo(W * 0.15, top);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+      const vg = ctx.createRadialGradient(W / 2, top * 0.5, Math.min(W, top) * 0.35, W / 2, top * 0.5, Math.max(W, top) * 0.75);
+      vg.addColorStop(0, 'rgba(12,10,20,0)');
+      vg.addColorStop(1, 'rgba(12,10,20,0.7)');
+      ctx.fillStyle = vg;
+      ctx.fillRect(0, 0, W, top);
+
+      // Window struts: wedges from the top corners down to the dashboard.
+      ctx.fillStyle = FRAME;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(strutTop, 0);
+      ctx.lineTo(shoulder + strutBottom, top);
+      ctx.lineTo(0, top);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(W, 0);
+      ctx.lineTo(W - strutTop, 0);
+      ctx.lineTo(W - shoulder - strutBottom, top);
+      ctx.lineTo(W, top);
+      ctx.closePath();
+      ctx.fill();
+      // Top frame bar, a little deeper in the middle like a canopy.
+      const bar = 6;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(W, 0);
+      ctx.lineTo(W, bar + 4);
+      ctx.lineTo(W - strutTop, bar);
+      ctx.lineTo(strutTop, bar);
+      ctx.lineTo(0, bar + 4);
+      ctx.closePath();
+      ctx.fill();
+      // Lit inner edge of the frame.
+      ctx.strokeStyle = FRAME_EDGE;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(shoulder + strutBottom, top);
+      ctx.lineTo(strutTop, bar);
+      ctx.lineTo(W - strutTop, bar);
+      ctx.lineTo(W - shoulder - strutBottom, top);
+      ctx.stroke();
+      // Rivets down the struts.
+      ctx.fillStyle = FRAME_EDGE;
+      for (let i = 1; i < 6; i++) {
+        const t = i / 6;
+        const y = Math.round(top * t);
+        const xl = Math.round((strutTop + (shoulder + strutBottom - strutTop) * t) / 2);
+        ctx.fillRect(xl, y, 3, 3);
+        ctx.fillRect(W - xl - 3, y, 3, 3);
+      }
+
+      // Dashboard: a raised console with angled shoulders.
+      ctx.fillStyle = FRAME;
+      ctx.beginPath();
+      ctx.moveTo(0, top - 12);
+      ctx.lineTo(shoulder, top - 12);
+      ctx.lineTo(shoulder + 16, top);
+      ctx.lineTo(W - shoulder - 16, top);
+      ctx.lineTo(W - shoulder, top - 12);
+      ctx.lineTo(W, top - 12);
+      ctx.lineTo(W, H);
+      ctx.lineTo(0, H);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = C.line;
+      ctx.beginPath();
+      ctx.moveTo(0, top - 11);
+      ctx.lineTo(shoulder, top - 11);
+      ctx.lineTo(shoulder + 16, top + 1);
+      ctx.lineTo(W - shoulder - 16, top + 1);
+      ctx.lineTo(W - shoulder, top - 11);
+      ctx.lineTo(W, top - 11);
+      ctx.stroke();
+
+      // Radar in the middle of the dashboard, with a sweep and a blip for each beaver.
+      const r = Math.round(DASH * 0.36);
+      // On a phone the radar shifts left so it clears the "About the jam" link on the right.
+      const rx = W < 640 ? Math.round(W * 0.36) : W / 2;
+      const ry = top + DASH / 2 + 2;
+      ctx.fillStyle = '#14121f';
+      ctx.beginPath();
+      ctx.arc(rx, ry, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(243,240,232,0.12)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(rx, ry, r, 0, Math.PI * 2);
+      ctx.moveTo(rx + r * 0.5, ry);
+      ctx.arc(rx, ry, r * 0.5, 0, Math.PI * 2);
+      ctx.moveTo(rx - r, ry);
+      ctx.lineTo(rx + r, ry);
+      ctx.moveTo(rx, ry - r);
+      ctx.lineTo(rx, ry + r);
+      ctx.stroke();
+      const sweep = clock * 0.8;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.arc(rx, ry, r, sweep - 0.6, sweep);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(243,240,232,0.05)';
+      ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(243,240,232,0.25)';
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.lineTo(rx + Math.cos(sweep) * r, ry + Math.sin(sweep) * r);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(243,240,232,0.4)';
+      aliens.forEach((d) => {
+        if (d.state === 'fall') return;
+        const bx = rx + ((d.x + SPRITE_W / 2) / W - 0.5) * 2 * r * 0.85;
+        const by = ry + ((d.y + SPRITE_H / 2) / top - 0.5) * 2 * r * 0.85;
+        ctx.fillRect(Math.round(bx) - 2, Math.round(by) - 2, 4, 4);
+      });
+
+      // Small screens only have room for the radar.
+      if (W < 640) return;
+
+      // Fuel gauge to the left of the radar: ten cells that drain with the level timer.
+      const cells = 10;
+      const cw = Math.max(6, Math.round(DASH * 0.09));
+      const ch = Math.round(DASH * 0.28);
+      const gap = 3;
+      const gw = cells * (cw + gap) - gap;
+      const gx = Math.round(rx - r - 24 - gw);
+      const gy = Math.round(ry - ch / 2);
+      const fuel = g.phase === 'ready' ? 1 : g.time / TIME_LIMIT;
+      const lit = Math.ceil(fuel * cells);
+      for (let i = 0; i < cells; i++) {
+        const on = i < lit;
+        ctx.fillStyle = on ? 'rgba(243,240,232,0.3)' : 'rgba(243,240,232,0.06)';
+        ctx.fillRect(gx + i * (cw + gap), gy, cw, ch);
+      }
+      ctx.fillStyle = 'rgba(243,240,232,0.3)';
+      ctx.font = `8px "Press Start 2P", monospace`;
+      ctx.textBaseline = 'bottom';
+      if (gx > 8) ctx.fillText('FUEL', gx, gy - 5);
+
+      // Plain, steady panel squares to the right of the radar.
+      const lx = Math.round(rx + r + 24);
+      ctx.fillStyle = 'rgba(243,240,232,0.12)';
+      for (let i = 0; i < 4; i++) ctx.fillRect(lx + i * 14, Math.round(ry - 4), 8, 8);
+    };
+
     const draw = () => {
       ctx.clearRect(0, 0, W, H);
+      ctx.save();
+      // Shake the whole view when you're hit.
+      if (clock < shakeUntil) {
+        const k = (shakeUntil - clock) * 18;
+        ctx.translate(Math.round((Math.random() - 0.5) * k), Math.round((Math.random() - 0.5) * k));
+      }
       drawSky();
-      // Ground: a dashed pixel line.
-      ctx.fillStyle = C.line;
-      for (let x = 12; x < W - 12; x += 16) ctx.fillRect(x, H - GROUND_H + 4, 8, 4);
       aliens.forEach(drawAlien);
       bolts.forEach(drawBolt);
       bits.forEach((b) => {
@@ -351,6 +571,8 @@ export default function Court() {
         ctx.fillRect(Math.round(b.x), Math.round(b.y), PX, PX);
       });
       ctx.globalAlpha = 1;
+      drawCockpit();
+      ctx.restore();
       if (pointer) drawCrosshair(Math.round(pointer.x), Math.round(pointer.y), !!alienAt(pointer.x, pointer.y));
     };
 
@@ -373,13 +595,13 @@ export default function Court() {
 
       spawnIn -= dt;
       const flying = aliens.filter((d) => d.state === 'fly').length;
-      if (spawning && flying < maxAliensFor(g.level) && spawnIn <= 0) {
+      if (spawning && flying < maxAliensFor(g.level) + (W >= 1100 ? 1 : 0) && spawnIn <= 0) {
         spawn();
         spawnIn = 0.5 + Math.random() * 0.6;
       }
 
-      const top = HUD_H;
-      const floor = H - GROUND_H - SPRITE_H;
+      const top = topEdge;
+      const floor = H - DASH - SPRITE_H;
       const right = fieldRight() - SPRITE_W;
       aliens.forEach((d) => {
         d.age += dt;
@@ -388,15 +610,17 @@ export default function Court() {
           d.vy += 900 * dt;
         } else if (d.state === 'fly' && d.age > d.life) {
           d.state = 'escape';
-          d.vy = -speedFor(g.level) * 1.1;
+          d.vy = -speedFor(g.level) * scale * 1.1;
           d.vx *= 0.4;
         }
         d.x += d.vx * dt;
         d.y += d.vy * dt;
         if (d.state === 'fly') {
-          if (d.x < 4 || d.x > right) {
+          // Keep them inside the windscreen, clear of the struts.
+          const left = Math.min(W * 0.1, 120);
+          if (d.x < left || d.x > right) {
             d.vx *= -1;
-            d.x = Math.min(Math.max(d.x, 4), right);
+            d.x = Math.min(Math.max(d.x, left), right);
           }
           if (d.y < top) {
             d.vy = Math.abs(d.vy);
@@ -448,6 +672,7 @@ export default function Court() {
       const dt = Math.min(0.033, (now - last) / 1000 || 0);
       last = now;
       clock += dt;
+      if (g.phase !== 'paused') moveStars(dt);
       // Paused: the scene freezes in place (the crosshair still follows the mouse).
       if (g.phase !== 'paused') step(dt);
       draw();
@@ -678,21 +903,19 @@ export default function Court() {
 
       {ui.phase === 'stopped' && (
         <div className="alien-end alien-end-stopped" role="status">
-          <p className="alien-end-title">Stopped</p>
+          <p className="alien-end-title">Want to learn to build something like this?</p>
           <p className="alien-end-meta">
             Reached level {ui.level} · score {ui.score}
           </p>
-          <div className="alien-end-actions">
-            <button type="button" className="alien-btn alien-btn-main" onClick={() => controls.current.restart()}>
-              Play again
-            </button>
-          </div>
+          <EndActions retryLabel="Play again" onRetry={() => controls.current.restart()} />
         </div>
       )}
 
       {(ui.phase === 'lose' || ui.phase === 'win') && (
         <div className={`alien-end alien-end-${ui.phase}`} role="status">
-          <p className="alien-end-title">{ui.phase === 'win' ? 'You win!' : 'You lose'}</p>
+          <p className="alien-end-title">
+            {ui.phase === 'win' ? 'You win!' : 'Want to learn to build something like this?'}
+          </p>
           <p className="alien-end-meta">
             {ui.phase === 'win'
               ? `All ${MAX_LEVEL} levels cleared · score ${ui.score}`
@@ -700,20 +923,11 @@ export default function Court() {
                 ? `Shot down on level ${ui.level} · hit ${ui.hits} of ${goal}`
                 : `Out of time on level ${ui.level} · hit ${ui.hits} of ${goal}`}
           </p>
-          <div className="alien-end-actions">
-            {ui.phase === 'lose' && (
-              <button type="button" className="alien-btn alien-btn-main" onClick={() => controls.current.retry()}>
-                Retry level
-              </button>
-            )}
-            <button
-              type="button"
-              className={`alien-btn${ui.phase === 'win' ? ' alien-btn-main' : ''}`}
-              onClick={() => controls.current.restart()}
-            >
-              {ui.phase === 'win' ? 'Play again' : 'Start over'}
-            </button>
-          </div>
+          {ui.phase === 'win' ? (
+            <EndActions retryLabel="Play again" onRetry={() => controls.current.restart()} />
+          ) : (
+            <EndActions retryLabel="Retry level" onRetry={() => controls.current.retry()} />
+          )}
         </div>
       )}
     </div>

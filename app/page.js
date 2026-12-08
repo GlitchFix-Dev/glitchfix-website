@@ -181,7 +181,15 @@ export default function Home() {
       </header>
 
       <main>
-        <section id="top" className="wrap hero">
+        {/* The game is the hero: a full-width stage at the very top, with the intro just below it. */}
+        <section id="top" className="game-hero">
+          <Court />
+          <a href="#intro" className="game-hero-cue">
+            About the jam <span aria-hidden="true">↓</span>
+          </a>
+        </section>
+
+        <section id="intro" className="wrap hero">
           <div className="hero-copy">
             <p className="eyebrow">A guided AI build for designers · 14 live hours</p>
             {/* Pixel filter for the hero title: samples the text on a 3px grid, makes each sample fully
@@ -240,7 +248,6 @@ export default function Home() {
             </div>
             <p className="hero-meta">{DATES} · 14 live hours over two weeks · 2 designer coaches · Online</p>
           </div>
-          <Court />
         </section>
 
         <section className="light">

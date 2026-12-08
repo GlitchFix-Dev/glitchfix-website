@@ -351,13 +351,86 @@ ul {
 }
 
 /* Hero */
+/* The game hero: a full-width stage across the top of the page. */
+.game-hero {
+  position: relative;
+}
+.game-hero .court {
+  flex: none;
+  width: 100%;
+  height: clamp(360px, 56vh, 540px);
+  border-width: 0 0 1px;
+  border-radius: 0;
+}
+.game-hero-cue {
+  position: absolute;
+  right: max(12px, calc((100% - var(--wrap)) / 2 + var(--gutter)));
+  bottom: calc(var(--dash-h, 80px) / 2 - 14px);
+  z-index: 3;
+  padding: 4px 10px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  line-height: 1.6;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--text-muted);
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+.game-hero-cue:hover,
+.game-hero-cue:focus-visible {
+  color: var(--lime);
+  text-shadow: 0 0 8px rgba(198, 244, 50, 0.6);
+}
+.game-hero-cue span {
+  display: inline-block;
+  animation: cue-bob 1.4s steps(2, end) infinite;
+}
+@keyframes cue-bob {
+  50% { transform: translateY(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-hero-cue span {
+    animation: none;
+  }
+}
+/* On the big stage the status bar, goal column and messages scale up a little. */
+@media (min-width: 900px) {
+  .game-hero .alien-hud {
+    left: max(24px, calc((100% - var(--wrap)) / 2 + var(--gutter)));
+    right: max(24px, calc((100% - var(--wrap)) / 2 + var(--gutter)));
+    top: 22px;
+    font-size: 15px;
+  }
+  .game-hero .alien-lives svg {
+    width: 14px;
+    height: 14px;
+  }
+  .game-hero .alien-goal {
+    right: max(14px, calc((100% - var(--wrap)) / 2 + var(--gutter) - 12px));
+    top: 70px;
+  }
+  .game-hero .alien-hint {
+    font-size: 13px;
+  }
+  .game-hero .alien-banner {
+    font-size: 26px;
+  }
+  .game-hero .alien-end-title {
+    font-size: 34px;
+  }
+  .game-hero .alien-end-lose .alien-end-title,
+  .game-hero .alien-end-stopped .alien-end-title {
+    font-size: 24px;
+  }
+  .game-hero .alien-controls {
+    left: max(16px, calc((100% - var(--wrap)) / 2 + var(--gutter)));
+  }
+}
+
 .hero {
-  padding-top: 96px;
+  padding-top: 88px;
   padding-bottom: 112px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 56px;
 }
 .hero-copy {
   flex: 999 1 520px;
@@ -555,7 +628,7 @@ ul {
   position: absolute;
   right: 10px;
   top: 52px;
-  bottom: 48px;
+  bottom: calc(var(--dash-h, 80px) + 16px);
   z-index: 1;
   width: 30px;
   display: flex;
@@ -596,7 +669,7 @@ ul {
 .alien-controls {
   position: absolute;
   left: 12px;
-  bottom: 9px;
+  bottom: calc(var(--dash-h, 80px) / 2 - 13px);
   z-index: 2;
   display: flex;
   gap: 6px;
@@ -659,9 +732,13 @@ ul {
   line-height: 1.4;
   text-transform: uppercase;
 }
-.alien-end-lose .alien-end-title {
-  color: var(--pink);
-  text-shadow: 0 0 10px rgba(255, 77, 141, 0.8), 0 0 28px rgba(255, 77, 141, 0.4);
+.alien-end-lose .alien-end-title,
+.alien-end-stopped .alien-end-title {
+  max-width: 24ch;
+  font-size: 18px;
+  text-wrap: balance;
+  color: var(--text);
+  text-shadow: 0 0 10px rgba(243, 240, 232, 0.35);
 }
 .alien-end-win .alien-end-title {
   color: var(--lime);
@@ -688,6 +765,28 @@ ul {
   font: 700 15px var(--font-body);
   cursor: pointer;
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.alien-end a.alien-btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+/* The small grey retry under the end-screen buttons. */
+.alien-retry {
+  margin-top: 2px;
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font: 600 13px var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.alien-retry:hover,
+.alien-retry:focus-visible {
+  outline: none;
+  color: var(--text);
 }
 .alien-btn-main {
   border-color: var(--lime);
@@ -730,7 +829,7 @@ ul {
   100% { opacity: 0; }
 }
 .alien-hint {
-  bottom: 58px;
+  bottom: calc(var(--dash-h, 80px) + 22px);
   padding-right: 34px;
   font-size: 10px;
   color: var(--text-muted);
@@ -1354,10 +1453,9 @@ body {
   background-attachment: fixed;
 }
 
-/* Header: frosted bar that stays on top while scrolling. */
+/* Header: frosted bar that stays on top while scrolling (on phones it wraps tall, so it scrolls away there). */
 .site-header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 50;
   background: rgba(20, 18, 31, 0.55);
   backdrop-filter: var(--glass-blur);
@@ -1365,8 +1463,14 @@ body {
   border-bottom-color: rgba(255, 255, 255, 0.08);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 30px rgba(0, 0, 0, 0.18);
 }
-section[id] {
-  scroll-margin-top: 96px;
+@media (min-width: 760px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+  }
+  section[id] {
+    scroll-margin-top: 96px;
+  }
 }
 
 /* Dark bands go see-through so the background light carries across them. */
