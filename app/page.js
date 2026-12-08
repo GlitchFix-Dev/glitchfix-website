@@ -3,6 +3,18 @@
 // Where the artifact has placeholders ([Start date], [Hop event link], [seat count] …) this page
 // uses the real values below.
 
+import Court from './Court';
+import LadderLaser from './LadderLaser';
+
+// One letter of the hero title with a glitch flicker. The copies drawn on top are hidden from screen readers.
+function Glitch({ children, delay = 0 }) {
+  return (
+    <span className="glitch" data-text={children} style={{ '--glitch-delay': `${delay}s` }}>
+      {children}
+    </span>
+  );
+}
+
 const HOP_URL = 'https://hop.designbuddies.community/group-sessions/b5de26a3-4bd3-44d9-80d5-dbcec1ede15d';
 const DISCORD_URL = 'https://discord.gg/pFPkVTbEX';
 // TODO before launch: dates are set once enough people have signed up. When they're known, replace DATES with e.g. 'March 6 – 20'.
@@ -105,6 +117,41 @@ function Logo() {
   );
 }
 
+function LogoShape({ cutId, className = '' }) {
+  return (
+    <svg className={`logo-mark ${className}`} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <defs>
+        <mask id={cutId}>
+          <rect width="100" height="100" fill="#fff" />
+          <path d="M25 41 C26 33 36 28 48.5 28 C61 28 71 33 72 41 Q48.5 35 25 41 Z" fill="#000" />
+          <path d="M37 47 Q36 44 40 44 L58 44 Q62 44 61 47 L51 55 Q49.5 56.5 48 55 Z" fill="#000" />
+          <path d="M35.5 61 L47.5 61 L47.5 83 Q42 85 38.5 82.5 Z" fill="#000" />
+          <path d="M49.5 61 L61.5 61 L58.5 82.5 Q55 85 49.5 83 Z" fill="#000" />
+        </mask>
+      </defs>
+      <path d="M17 24 Q48.5 4 80 24" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+      <rect x="9" y="19" width="10" height="16" rx="2.5" fill="currentColor" />
+      <rect x="78" y="19" width="10" height="16" rx="2.5" fill="currentColor" />
+      <path
+        d="M20 30 Q48.5 10 77 30 C86 40 88 52 86 62 C84 78 70 88 48.5 88 C27 88 13 78 11 62 C9 52 11 40 20 30 Z"
+        fill="currentColor"
+        mask={`url(#${cutId})`}
+      />
+    </svg>
+  );
+}
+
+// The header mark glitches like the heading letters: the mark jolts while lime and pink slices flicker.
+function LogoMark() {
+  return (
+    <span className="logo-glitch" aria-hidden="true">
+      <LogoShape cutId="logo-cut" />
+      <LogoShape cutId="logo-cut-lime" className="logo-ghost logo-ghost-lime" />
+      <LogoShape cutId="logo-cut-pink" className="logo-ghost logo-ghost-pink" />
+    </span>
+  );
+}
+
 function Bullet() {
   return <span aria-hidden="true" className="bullet" />;
 }
@@ -115,7 +162,10 @@ export default function Home() {
       <header className="site-header">
         <div className="wrap header-row">
           <a href="#top" className="logo">
-            <Logo />
+            <LogoMark />
+            <span>
+              <Logo />
+            </span>
           </a>
           <nav aria-label="Main" className="nav">
             {NAV.map(([href, label]) => (
@@ -131,10 +181,47 @@ export default function Home() {
       </header>
 
       <main>
-        <section id="top" className="wrap hero">
+        {/* The game is the hero: a full-width stage at the very top, with the intro just below it. */}
+        <section id="top" className="game-hero">
+          <Court />
+          <a href="#intro" className="game-hero-cue">
+            About the jam <span aria-hidden="true">↓</span>
+          </a>
+        </section>
+
+        <section id="intro" className="wrap hero">
           <div className="hero-copy">
             <p className="eyebrow">A guided AI build for designers · 14 live hours</p>
-            <h1 className="hero-title">Get the real-world experience that sets you apart.</h1>
+            {/* Pixel filter for the hero title: samples the text on a 3px grid, makes each sample fully
+                solid or fully empty (so edges stay crisp, not fuzzy), then grows it into a 3px square. */}
+            <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
+              <filter id="soft-pixel" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+                <feFlood x="1" y="1" width="1" height="1" floodColor="#000" />
+                <feComposite width="3" height="3" />
+                <feTile result="grid" />
+                <feComposite in="SourceGraphic" in2="grid" operator="in" />
+                <feComponentTransfer>
+                  <feFuncA type="discrete" tableValues="0 1" />
+                </feComponentTransfer>
+                <feMorphology operator="dilate" radius="1" />
+              </filter>
+              {/* Finer 2px version for the smaller section headings, so dots and thin strokes survive. */}
+              <filter id="pixel-fine" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+                <feFlood x="0" y="0" width="1" height="1" floodColor="#000" />
+                <feComposite width="2" height="2" />
+                <feTile result="grid" />
+                <feComposite in="SourceGraphic" in2="grid" operator="in" />
+                <feComponentTransfer>
+                  <feFuncA type="discrete" tableValues="0 0 1 1 1" />
+                </feComponentTransfer>
+                <feOffset dx="0.5" dy="0.5" result="dot" />
+                <feMorphology in="dot" operator="dilate" radius="0.5" />
+              </filter>
+            </svg>
+            <h1 className="hero-title">
+              <Glitch>G</Glitch>et the real-<Glitch delay={1.3}>w</Glitch>orld experience that sets you ap
+              <Glitch delay={2.4}>a</Glitch>rt.
+            </h1>
             <p className="hero-lede">
               Your pod of three ships a real video game with AI in 14 live hours. Two designers coach you. No coding
               needed.
@@ -161,21 +248,14 @@ export default function Home() {
             </div>
             <p className="hero-meta">{DATES} · 14 live hours over two weeks · 2 designer coaches · Online</p>
           </div>
-          <div aria-hidden="true" className="court">
-            <div className="court-net" />
-            <div className="paddle paddle-left" />
-            <div className="paddle paddle-right" />
-            <div className="ball" />
-            <p className="court-score">
-              3<span>2</span>
-            </p>
-          </div>
         </section>
 
         <section className="light">
           <div className="wrap section-short">
             <p className="eyebrow">Level up</p>
-            <h2 className="h2 vs-title">You&apos;re ready. You just need the reps.</h2>
+            <h2 className="h2 vs-title">
+              <Glitch delay={0.4}>Y</Glitch>ou&apos;re ready. You just need the <Glitch delay={2.1}>r</Glitch>eps.
+            </h2>
             <div className="vs-head">
               <p className="vs-school">In school</p>
               <p className="vs-jam">In the jam</p>
@@ -193,7 +273,9 @@ export default function Home() {
         <section className="band-raised">
           <div className="wrap section">
             <p className="eyebrow">Skill tree</p>
-            <h2 className="h2 h2-tight">Put your skills to work and build confidence fast</h2>
+            <h2 className="h2 h2-tight">
+              <Glitch delay={1}>P</Glitch>ut your skills to work and build confidence <Glitch delay={3}>f</Glitch>ast
+            </h2>
             <p className="lede">You&apos;re already good at design. This is where you get the reps.</p>
             <div className="grid grid-skills">
               {SKILLS.map(([title, body], i) => (
@@ -209,7 +291,9 @@ export default function Home() {
 
         <section id="how" className="wrap section">
           <p className="eyebrow">Game plan</p>
-          <h2 className="h2">Work like a real product team, with you in the lead</h2>
+          <h2 className="h2">
+            <Glitch delay={0.6}>W</Glitch>ork like a real product <Glitch delay={2.6}>t</Glitch>eam, with you in the lead
+          </h2>
           <div className="grid grid-levels">
             {LEVELS.map(([title, body], i) => (
               <div key={title} className="card card-raised">
@@ -219,6 +303,7 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <LadderLaser />
           <p className="note">
             Never coded or shipped a product? You&apos;re in the right place. It&apos;s a guided build, not a
             competition.
@@ -227,7 +312,9 @@ export default function Home() {
 
         <section id="schedule" className="wrap section">
           <p className="eyebrow">Level map</p>
-          <h2 className="h2 h2-tight">14 live hours, two sprints</h2>
+          <h2 className="h2 h2-tight">
+            14 live <Glitch delay={1.6}>h</Glitch>ours, two s<Glitch delay={3.2}>p</Glitch>rints
+          </h2>
           <p className="lede lede-meta">
             14 live hours plus build time with your pod · Session times are set to suit everyone&apos;s time zones
           </p>
@@ -249,7 +336,9 @@ export default function Home() {
         <section className="band-raised">
           <div className="wrap section-short">
             <p className="eyebrow">Your loadout</p>
-            <h2 className="h2 h2-loadout">The tools real product teams use</h2>
+            <h2 className="h2 h2-loadout">
+              <Glitch delay={0.2}>T</Glitch>he tools real pro<Glitch delay={2.2}>d</Glitch>uct teams use
+            </h2>
             <ul className="chips">
               {TOOLS.map((tool) => (
                 <li key={tool}>{tool}</li>
@@ -261,7 +350,9 @@ export default function Home() {
         <section id="included" className="wrap section included">
           <div className="included-copy">
             <p className="eyebrow">Power-ups included</p>
-            <h2 className="h2">Everything you need to lead and ship</h2>
+            <h2 className="h2">
+              <Glitch delay={1.1}>E</Glitch>verything you need to lead and <Glitch delay={3.1}>s</Glitch>hip
+            </h2>
             <ul className="included-list">
               {INCLUDED.map((item) => (
                 <li key={item}>
@@ -273,7 +364,9 @@ export default function Home() {
           </div>
           <div className="price-card">
             <p className="price-label">Entry fee</p>
-            <p className="price">$150</p>
+            <p className="price">
+              $1<Glitch delay={1.9}>5</Glitch>0
+            </p>
             <p className="price-note">$125 after the $25 completion rebate</p>
             <a href={HOP_URL} className="btn btn-dark">
               Register on Hop
@@ -287,7 +380,9 @@ export default function Home() {
         <section id="rules" className="light">
           <div className="wrap section">
             <p className="eyebrow">House rules</p>
-            <h2 className="h2">How we work together</h2>
+            <h2 className="h2">
+              <Glitch delay={0.8}>H</Glitch>ow we work to<Glitch delay={2.8}>g</Glitch>ether
+            </h2>
             <div className="grid grid-levels">
               {RULES.map(([title, body]) => (
                 <div key={title} className="card card-light">
@@ -304,7 +399,9 @@ export default function Home() {
 
         <section id="faq" className="wrap section">
           <p className="eyebrow">Before you press start</p>
-          <h2 className="h2">Questions you might have</h2>
+          <h2 className="h2">
+            <Glitch delay={1.4}>Q</Glitch>uestions you <Glitch delay={3.4}>m</Glitch>ight have
+          </h2>
           {FAQ.map(([q, a]) => (
             <div key={q} className="faq-item">
               <h3 className="faq-q">{q}</h3>
@@ -315,7 +412,9 @@ export default function Home() {
 
         <section id="register" className="wrap register">
           <p className="eyebrow">Ready? Press start</p>
-          <h2 className="register-title">Build like an owner. Talk like a peer.</h2>
+          <h2 className="register-title">
+            <Glitch delay={0.3}>B</Glitch>uild like an owner. <Glitch delay={2.3}>T</Glitch>alk like a peer.
+          </h2>
           <p className="register-lede">14 live hours. A real game. Real confidence.</p>
           <div className="register-cta">
             <a href={HOP_URL} className="btn btn-primary btn-lg">
