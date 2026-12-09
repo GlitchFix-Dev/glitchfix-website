@@ -1249,6 +1249,24 @@ ul {
   font-size: 15px;
   color: var(--text-muted);
 }
+.footer-contact p {
+  margin: 0 0 8px;
+}
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contact-links a {
+  color: var(--text);
+}
+.contact-links a:hover,
+.contact-links a:focus-visible {
+  color: var(--lime);
+}
 .footer-logo {
   font-family: var(--font-pixel);
   color: var(--text);
