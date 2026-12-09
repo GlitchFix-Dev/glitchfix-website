@@ -23,7 +23,7 @@ const LINKEDIN_NAME = 'Matthew J. Galley';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/matthew-j-galley';
 // TODO before launch: dates are set once enough people have signed up. When they're known, replace DATES with e.g. 'March 6 – 20'.
 const DATES = 'Dates announced once the jam fills';
-const RULES_URL = 'https://www.figma.com/board/EOgLyfbtTzPOsXPRhsDCxA/Game-Jam?node-id=1-10';
+const RULES_URL = '/rules';
 
 const NAV = [
   ['#how', 'How it works'],
@@ -102,7 +102,7 @@ const RULES = [
   ['1. Be kind', "We're all learning together."],
   ['2. Tools are for the jam', 'Use them for your game and case study only.'],
   ['3. Finish for the rebate', 'Stay through both sprints and present at the showcase.'],
-  ['4. You own your work', 'The code, game and case study are yours.'],
+  ['4. Show your work', 'Put the game, code and case study in your portfolio.'],
 ];
 
 const FAQ = [
@@ -457,6 +457,9 @@ export default function Home() {
                 <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
                   Discord
                 </a>
+              </li>
+              <li>
+                <a href={RULES_URL}>Rules, terms &amp; privacy</a>
               </li>
               {LINKEDIN_URL && (
                 <li>
