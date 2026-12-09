@@ -113,6 +113,13 @@ const FAQ = [
     'When are the live sessions?',
     "We group people in similar time zones and set session times that work for everyone in the group.",
   ],
+  [
+    'What is Hop?',
+    <>
+      Hop is where the jam is hosted: you register there and join the live sessions. Need an invite link to get into Hop
+      faster? <a href={DISCORD_URL}>Message us on Discord</a>.
+    </>,
+  ],
   ["I don't have a pod. Is that OK?", "Most people don't. We'll place you in one at kickoff."],
   ['What if I miss a session?', 'Let your pod know and catch up on Discord.'],
 ];
