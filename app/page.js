@@ -17,6 +17,10 @@ function Glitch({ children, delay = 0 }) {
 
 const HOP_URL = 'https://hop.designbuddies.community/group-sessions/b5de26a3-4bd3-44d9-80d5-dbcec1ede15d';
 const DISCORD_URL = 'https://discord.gg/pFPkVTbEX';
+// Contact links. Each one only shows on the page once it's filled in.
+const CONTACT_EMAIL = ''; // e.g. 'hello@glitchfix.dev' once there's an inbox
+const LINKEDIN_NAME = 'Matthew J. Galley';
+const LINKEDIN_URL = 'https://www.linkedin.com/in/matthew-j-galley';
 // TODO before launch: dates are set once enough people have signed up. When they're known, replace DATES with e.g. 'March 6 – 20'.
 const DATES = 'Dates announced once the jam fills';
 const RULES_URL = 'https://www.figma.com/board/EOgLyfbtTzPOsXPRhsDCxA/Game-Jam?node-id=1-10';
@@ -173,6 +177,9 @@ export default function Home() {
                 {label}
               </a>
             ))}
+            <a href={DISCORD_URL} className="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">
+              Join the Discord
+            </a>
             <a href={HOP_URL} className="btn btn-primary btn-sm">
               Register on Hop
             </a>
@@ -424,7 +431,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="site-footer">
+      <footer id="contact" className="site-footer">
         <div className="wrap footer-row">
           <p>
             <span className="footer-logo">
@@ -432,9 +439,28 @@ export default function Home() {
             </span>{' '}
             · A guided AI game build for designers, hosted on Hop
           </p>
-          <p>
-            Questions? <a href={DISCORD_URL}>Join the Discord</a>
-          </p>
+          <div className="footer-contact">
+            <p>Questions? Get in touch</p>
+            <ul className="contact-links">
+              <li>
+                <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
+                  Discord
+                </a>
+              </li>
+              {LINKEDIN_URL && (
+                <li>
+                  <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                    LinkedIn · {LINKEDIN_NAME}
+                  </a>
+                </li>
+              )}
+              {CONTACT_EMAIL && (
+                <li>
+                  <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                </li>
+              )}
+            </ul>
+          </div>
         </div>
       </footer>
     </>
