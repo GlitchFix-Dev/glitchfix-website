@@ -1577,3 +1577,86 @@ body {
     inset 0 -3px 0 rgba(20, 18, 31, 0.1),
     0 18px 48px rgba(198, 244, 50, 0.18);
 }
+
+/* Rules of the road page (app/rules/page.js): long-form text, kept to a readable line length. */
+.policy {
+  max-width: 780px;
+  padding-top: 72px;
+  padding-bottom: 112px;
+  color: var(--text-soft);
+  font-size: 17px;
+  line-height: 1.65;
+}
+.policy-logo {
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.policy-h1 {
+  margin-bottom: 24px;
+  color: var(--text);
+}
+.policy-lede {
+  margin: 0 0 8px;
+  font-size: 19px;
+  color: var(--text);
+}
+.policy-updated {
+  margin: 0 0 40px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.policy-toc {
+  margin-bottom: 56px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.policy-toc-title {
+  margin: 0 0 8px;
+  font-weight: 700;
+  color: var(--text);
+}
+.policy-toc ol {
+  margin: 0;
+  padding-left: 22px;
+  columns: 2 220px;
+}
+.policy-section {
+  scroll-margin-top: 96px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+  margin-top: 40px;
+}
+.policy-h2 {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.25;
+  color: var(--text);
+}
+.policy-h3 {
+  margin: 24px 0 8px;
+  font-size: 18px;
+  color: var(--text);
+}
+.policy p {
+  margin: 0 0 16px;
+}
+.policy ul {
+  margin: 0 0 16px;
+  padding-left: 22px;
+  list-style: disc;
+}
+.policy-toc ol {
+  list-style: decimal;
+}
+.policy li {
+  margin-bottom: 8px;
+}
+.policy b {
+  color: var(--text);
+}
+.policy a {
+  color: var(--lime);
+}
