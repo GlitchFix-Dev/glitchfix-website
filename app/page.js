@@ -53,7 +53,7 @@ const SKILLS = [
   ['Wear every hat', 'Designer, PM, engineer and product owner.'],
   ['Get real users and metrics', "Find players, track what they do, decide what's next."],
   ['Collaborate with influence', 'Negotiate tradeoffs with other pods as an equal.'],
-  ['Build with AI', 'Turn ideas into working features. No coding needed.'],
+  ['Build with AI', 'Turn ideas into working features. No coding experience needed.'],
 ];
 
 const LEVELS = [

@@ -13,7 +13,7 @@ const pressStart = Press_Start_2P({ subsets: ['latin'], weight: '400', variable:
 export const metadata = {
   title: 'GlitchFix.Dev AI Game Jam',
   description:
-    'Your pod of three ships a real video game with AI in 14 live hours. Two designers coach you. No coding needed.',
+    'Your pod of three ships a real video game with AI in 14 live hours. Two designers coach you. No coding experience needed.',
 };
 
 export const viewport = {
