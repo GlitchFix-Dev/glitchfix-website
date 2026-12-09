@@ -5,12 +5,12 @@ const nextConfig = {
   // Don't write AGENTS.md / upgrade notes into the repo on every dev run.
   agentRules: false,
   experimental: { agentUpgrade: false },
-  // Every response, including images and scripts, tells crawlers not to index it or use it for AI.
+  // Every response, including images and scripts, asks AI tools not to use it. Search indexing is allowed.
   async headers() {
     return [
       {
         source: '/:path*',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noai, noimageai' }],
       },
     ];
   },
