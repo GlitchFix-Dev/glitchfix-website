@@ -109,6 +109,10 @@ const FAQ = [
   ['Do I need to know how to code?', 'No. AI does the heavy lifting, and we help you set up at kickoff.'],
   ["Is this for me if I'm early in my career?", 'Yes. It was built for you.'],
   ['How much time does it take?', '14 live hours over two weeks, plus build time with your pod whenever suits you.'],
+  [
+    'When are the live sessions?',
+    "We group people in similar time zones and set session times that work for everyone in the group.",
+  ],
   ["I don't have a pod. Is that OK?", "Most people don't. We'll place you in one at kickoff."],
   ['What if I miss a session?', 'Let your pod know and catch up on Discord.'],
 ];
