@@ -14,16 +14,8 @@ export const metadata = {
   title: 'GlitchFix.Dev AI Game Jam',
   description:
     'Your pod of three ships a real video game with AI in 14 live hours. Two designers coach you. No coding experience needed.',
-  // Ask search engines and AI crawlers not to index the page or follow its links. robots.js and the
-  // X-Robots-Tag header in next.config.mjs say the same thing.
-  robots: {
-    index: false,
-    follow: false,
-    noarchive: true,
-    nosnippet: true,
-    noimageindex: true,
-    nocache: true,
-  },
+  // Search engines may list the page. These tags ask AI tools not to use its text or images. robots.js
+  // and the X-Robots-Tag header in next.config.mjs block AI crawlers too.
   other: {
     robots: 'noai, noimageai',
   },
