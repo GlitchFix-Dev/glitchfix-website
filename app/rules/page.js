@@ -279,8 +279,7 @@ export default function Rules() {
               keep it to what the game needs and tell players about it.
             </li>
             <li>
-              <b>Changes:</b> we may update these terms. If we change anything important during a jam, we&apos;ll tell
-              participants on Discord.
+              <b>Changes:</b> these policies are subject to change. We&apos;ll share any updates on Discord.
             </li>
           </ul>
         </Section>
