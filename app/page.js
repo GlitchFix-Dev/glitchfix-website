@@ -100,7 +100,7 @@ const INCLUDED = [
 
 const RULES = [
   ['1. Be kind', "We're all learning together."],
-  ['2. Tools are for the jam', 'Use them for your game and case study only.'],
+  ['2. Tools are for the project', 'Use them only to work on the jam game.'],
   ['3. Finish for the rebate', 'Stay through both sprints and present at the showcase.'],
   ['4. Show your work', 'Put the game, code and case study in your portfolio.'],
 ];
