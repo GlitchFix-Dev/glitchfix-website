@@ -129,9 +129,7 @@ export default function Rules() {
               <b>Before the jam starts:</b> cancel any time before the kickoff session and we refund your tuition in full.
             </li>
             <li>
-              <b>After the jam starts:</b> no refunds. By then we&apos;ve paid Hop and Stripe fees and set up paid tool
-              seats for you, and we can&apos;t get that money back. This applies if you stop attending, miss sessions or
-              leave early.
+              <b>Once kickoff starts:</b> no refunds.
             </li>
             <li>
               <b>If we cancel the jam:</b> you get a full refund.
