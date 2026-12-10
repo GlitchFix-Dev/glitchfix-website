@@ -72,9 +72,10 @@ export default function Rules() {
           </p>
           <h3 className="policy-h3">Use the tools for the project only</h3>
           <p>
-            The Claude access, software tools and server we give you are only for working on the jam game. Please
-            don&apos;t use them for personal projects, paid work, automated scraping, heavy use, or anything illegal or
-            malicious. We need that capacity so every team has what it needs. Your access runs for one month from
+            The Claude access, software tools and server we give you are only for working on the jam game, not
+            for personal projects, paid work, automated scraping or heavy use. We need that capacity so every team has
+            what it needs. Using the tools, the game or its code for anything illegal or malicious will not be
+            tolerated: you will be removed from the jam right away, with no refund. Your access runs for one month from
             kickoff. After that, the game&apos;s code stays in a public GitHub repository you can always access. See{' '}
             <a href="#tools">Tools and access</a>.
           </p>
@@ -165,7 +166,8 @@ export default function Rules() {
             <li>
               <b>Nothing illegal or malicious.</b> Never use the tools, the game or its code for anything illegal or
               harmful, such as malware, hacking, fraud, phishing, spam, collecting people&apos;s data without
-              permission, or attacking other systems.
+              permission, or attacking other systems. This will not be tolerated. It means immediate removal from the jam
+              with no refund, and we cut off your access to the tools, the Discord and everything else.
             </li>
             <li>
               <b>Follow each tool&apos;s own rules</b>, including Anthropic&apos;s{' '}
