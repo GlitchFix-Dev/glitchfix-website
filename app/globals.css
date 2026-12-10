@@ -1607,9 +1607,14 @@ body {
   color: var(--text);
 }
 .policy-updated {
-  margin: 0 0 40px;
+  margin: 0 0 24px;
   font-size: 14px;
   color: var(--text-muted);
+}
+.policy-intro {
+  margin: 0 0 40px;
+  font-size: 18px;
+  color: var(--text);
 }
 .policy-toc {
   margin-bottom: 56px;
