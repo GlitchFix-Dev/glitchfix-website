@@ -4,7 +4,7 @@
 
 import SiteHeader from '../SiteHeader';
 import SiteFooter from '../SiteFooter';
-import { HOP_URL, DISCORD_URL } from '../links';
+import { HOP_URL, DISCORD_URL, CONTACT_EMAIL } from '../links';
 
 const LICENSE_URL = 'https://polyformproject.org/licenses/noncommercial/1.0.0/';
 const ANTHROPIC_USAGE_POLICY_URL = 'https://www.anthropic.com/legal/aup';
@@ -127,6 +127,10 @@ export default function Rules() {
             To cancel, use your registration on <a href={HOP_URL}>Hop</a>. Refunds go back to the payment method you
             used there.
           </p>
+          <p>
+            <b>Please don&apos;t file a chargeback.</b> Disputing the charge with your bank or card company instead of
+            following this refund policy breaks these terms, and we&apos;ll end your access to the jam.
+          </p>
         </Section>
 
         <Section id="tools" title="3. Tools and access">
@@ -227,6 +231,10 @@ export default function Rules() {
             no rebate.
           </p>
           <p>
+            <b>We can remove content</b> from the game, the repository or the Discord at any time if it breaks these
+            rules.
+          </p>
+          <p>
             <b>To report something</b>, message a GlitchFix.Dev organizer privately on{' '}
             <a href={DISCORD_URL}>Discord</a>. We&apos;ll keep it as private as we can and follow up.
           </p>
@@ -256,6 +264,10 @@ export default function Rules() {
             <li>
               <b>Keep private things private:</b> don&apos;t put confidential work, an employer&apos;s or client&apos;s
               information, or anyone&apos;s personal data into the tools or the game.
+            </li>
+            <li>
+              <b>The repository is public:</b> anyone can see the game&apos;s code, its history, your GitHub username
+              and everything you add. Don&apos;t commit passwords, API keys or other secrets.
             </li>
             <li>
               <b>Players:</b> if your part of the game collects anything from players, such as analytics in PostHog,
@@ -326,8 +338,17 @@ export default function Rules() {
               being responsible for outcomes.
             </li>
             <li>
+              <b>Coaching isn&apos;t professional advice:</b> our coaching and feedback are for learning. They aren&apos;t
+              career, legal, financial or other professional advice.
+            </li>
+            <li>
               <b>Third-party tools:</b> the tools we use are run by other companies. We&apos;re not responsible for
               their outages, changes or the way they handle your data.
+            </li>
+            <li>
+              <b>Things outside our control:</b> we&apos;re not liable when something outside our control disrupts the
+              jam, such as a tool outage, a platform change, illness, or a power or internet failure. If that happens,
+              we&apos;ll reschedule where we can. If we have to cancel the jam, you get a full refund.
             </li>
             <li>
               <b>As is:</b> the game, its code and the jam materials are provided &quot;as is&quot;, without warranties
@@ -356,6 +377,19 @@ export default function Rules() {
               <b>Talk to us first:</b> if you have a dispute with us, message an organizer on{' '}
               <a href={DISCORD_URL}>Discord</a> first. We both agree to try in good faith to settle it within 30 days
               before either of us takes legal action.
+            </li>
+            <li>
+              <b>Notices:</b> send any formal or legal notice to us{' '}
+              {CONTACT_EMAIL ? (
+                <>
+                  by email at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                </>
+              ) : (
+                <>
+                  as a direct message to an organizer on <a href={DISCORD_URL}>Discord</a>
+                </>
+              )}
+              . We&apos;ll send notices to you at the email you registered with on Hop.
             </li>
             <li>
               <b>Which laws apply:</b> GlitchFix.Dev is based in {BASED_IN}. These terms are governed by the laws of
