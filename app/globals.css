@@ -1244,33 +1244,48 @@ ul {
   padding-bottom: 32px;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 16px 32px;
   font-size: 15px;
   color: var(--text-muted);
 }
-.footer-contact p {
-  margin: 0 0 8px;
+.footer-row p {
+  margin: 0;
 }
-.contact-links {
+/* Logo and tagline share one centre line, whatever the pixel font's metrics. */
+.footer-brand {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.contact-links a {
-  color: var(--text);
-}
-.contact-links a:hover,
-.contact-links a:focus-visible {
-  color: var(--lime);
+  align-items: center;
+  gap: 4px 8px;
 }
 .footer-logo {
   font-family: var(--font-pixel);
   color: var(--text);
-  line-height: 1.6;
+  line-height: 1;
+  text-decoration: none;
+}
+.footer-contact a,
+.footer-legal a {
+  color: var(--text);
+}
+.footer-contact a:hover,
+.footer-contact a:focus-visible,
+.footer-legal a:hover,
+.footer-legal a:focus-visible {
+  color: var(--lime);
+}
+.footer-legal {
+  border-top: 1px solid var(--line-soft);
+}
+.footer-legal-row {
+  padding-top: 16px;
+  padding-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 13px;
 }
 
 /* Pixel cursor (see PixelCursor.js). The normal cursor is hidden only once the pixel one is moving. */
