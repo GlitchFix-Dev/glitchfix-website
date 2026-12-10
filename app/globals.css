@@ -1587,18 +1587,8 @@ body {
   font-size: 17px;
   line-height: 1.65;
 }
-.policy-logo {
-  font-family: var(--font-pixel);
-  font-size: 14px;
-  line-height: 1.6;
-}
 .policy-h1 {
   margin-bottom: 24px;
-  color: var(--text);
-}
-.policy-lede {
-  margin: 0 0 8px;
-  font-size: 19px;
   color: var(--text);
 }
 .policy-updated {
