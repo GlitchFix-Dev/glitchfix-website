@@ -267,8 +267,8 @@ export default function Rules() {
               session before recording or using an AI notetaker.
             </li>
             <li>
-              <b>AI-generated work:</b> you&apos;re responsible for what you add to the game, including code and content
-              made with AI. Review it before you ship it.
+              <b>AI-generated work:</b> you&apos;ll build with AI, and Claude will write much of the code. You&apos;re
+              still responsible for the outcome of everything you contribute.
             </li>
             <li>
               <b>Keep private things private:</b> don&apos;t put confidential work, an employer&apos;s or client&apos;s
