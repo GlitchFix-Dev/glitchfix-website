@@ -126,7 +126,8 @@ export default function Rules() {
         <Section id="refunds" title="3. Refunds">
           <ul>
             <li>
-              <b>Before the jam starts:</b> cancel any time before the kickoff session and we refund your tuition in full.
+              <b>Before the jam starts:</b> cancel on <a href={HOP_URL}>Hop</a> any time before the kickoff session and
+              we refund your tuition in full.
             </li>
             <li>
               <b>Once kickoff starts:</b> no refunds.
@@ -140,8 +141,8 @@ export default function Rules() {
             </li>
           </ul>
           <p>
-            Refunds go back to the payment method you used on Hop. To cancel or ask about a refund, message us on{' '}
-            <a href={DISCORD_URL}>Discord</a>.
+            To cancel, use your registration on <a href={HOP_URL}>Hop</a>. Refunds go back to the payment method you
+            used there. If you have a question about a refund, message us on <a href={DISCORD_URL}>Discord</a>.
           </p>
         </Section>
 
