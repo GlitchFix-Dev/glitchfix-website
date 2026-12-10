@@ -1,5 +1,5 @@
 // Rules, terms and policies: tuition, refunds, tools, license, portfolio use, code of conduct, terms of use,
-// privacy policy and liability. Participants agree to this page when the jam starts.
+// privacy policy and liability. Taking part in the jam means agreeing to this page.
 // Facts that change per jam (tuition, rebate) are constants at the top.
 
 import SiteHeader from '../SiteHeader';
@@ -270,7 +270,7 @@ export default function Rules() {
               your full card details.
             </li>
             <li>
-              <b>When you agree to these rules:</b> your name, email, time zone and the date you agreed.
+              <b>To set session times:</b> your time zone.
             </li>
             <li>
               <b>To give you tool access:</b> your email, and usernames for Discord, GitHub and the other tools.
@@ -283,7 +283,7 @@ export default function Rules() {
           </p>
           <h3 className="policy-h3">Who else sees it</h3>
           <p>
-            The services the jam runs on: Hop, Stripe, Google (for the agreement form), Discord, GitHub, Anthropic
+            The services the jam runs on: Hop, Stripe, Discord, GitHub, Anthropic
             (Claude) and the other jam tools. Each handles your information under its own privacy policy. Your pod and
             other participants can see what you post in shared spaces like Discord and GitHub.
           </p>
@@ -360,8 +360,8 @@ export default function Rules() {
 
         <Section id="agreement" title="10. How you agree">
           <p>
-            When the jam starts, we&apos;ll send everyone a short form to agree to these rules, terms and policies.
-            You&apos;ll get access to the tools, the GitHub organization and the jam channels once you&apos;ve agreed.
+            By taking part in the jam, you agree to these rules, terms and policies. Before the jam starts, we&apos;ll
+            send everyone a link to this page so you can read it.
           </p>
           <p>
             Questions about anything here? Ask us on <a href={DISCORD_URL}>Discord</a> before you register.
