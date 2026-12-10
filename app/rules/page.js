@@ -309,12 +309,6 @@ export default function Rules() {
             (Claude) and the other jam tools. Each handles your information under its own privacy policy. Your pod and
             other participants can see what you post in shared spaces like Discord and GitHub.
           </p>
-          <h3 className="policy-h3">How long we keep it</h3>
-          <p>
-            We remove you from our tool accounts when your month of access ends. We delete the rest of your information
-            once the jam is wrapped up, apart from payment records we must keep. Your contributions to the game stay in
-            the public repository, because they&apos;re part of the project.
-          </p>
           <h3 className="policy-h3">Where it&apos;s stored</h3>
           <p>
             GlitchFix.Dev is based in the United States, and most of the services we use store data there. If you join
