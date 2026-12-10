@@ -2,7 +2,8 @@
 // privacy policy and liability. Participants agree to this page when the jam starts.
 // Facts that change per jam (tuition, rebate) are constants at the top.
 
-import SiteHeader, { Logo } from '../SiteHeader';
+import SiteHeader from '../SiteHeader';
+import SiteFooter from '../SiteFooter';
 import { HOP_URL, DISCORD_URL } from '../links';
 
 const LICENSE_URL = 'https://polyformproject.org/licenses/noncommercial/1.0.0/';
@@ -368,19 +369,7 @@ export default function Rules() {
         </Section>
       </main>
 
-      <footer className="site-footer">
-        <div className="wrap footer-row">
-          <p>
-            <span className="footer-logo">
-              <Logo />
-            </span>{' '}
-            · A guided AI game build for designers, hosted on Hop
-          </p>
-          <p>
-            <a href="/">Back to the jam</a>
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

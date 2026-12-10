@@ -4,8 +4,9 @@
 // uses the real values below.
 
 import Court from './Court';
-import SiteHeader, { Logo } from './SiteHeader';
-import { HOP_URL, DISCORD_URL } from './links';
+import SiteHeader from './SiteHeader';
+import SiteFooter from './SiteFooter';
+import { HOP_URL, DISCORD_URL, RULES_URL } from './links';
 import LadderLaser from './LadderLaser';
 
 // One letter of the hero title with a glitch flicker. The copies drawn on top are hidden from screen readers.
@@ -18,12 +19,8 @@ function Glitch({ children, delay = 0 }) {
 }
 
 // Contact links. Each one only shows on the page once it's filled in.
-const CONTACT_EMAIL = ''; // e.g. 'hello@glitchfix.dev' once there's an inbox
-const LINKEDIN_NAME = 'Matthew J. Galley';
-const LINKEDIN_URL = 'https://www.linkedin.com/in/matthew-j-galley';
 // TODO before launch: dates are set once enough people have signed up. When they're known, replace DATES with e.g. 'March 6 – 20'.
 const DATES = 'Dates announced once the jam fills';
-const RULES_URL = '/rules';
 
 const TAKEAWAYS = [
   ['A live game', ' with real players'],
@@ -374,41 +371,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer id="contact" className="site-footer">
-        <div className="wrap footer-row">
-          <p>
-            <span className="footer-logo">
-              <Logo />
-            </span>{' '}
-            · A guided AI game build for designers, hosted on Hop
-          </p>
-          <div className="footer-contact">
-            <p>Questions? Get in touch</p>
-            <ul className="contact-links">
-              <li>
-                <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
-                  Discord
-                </a>
-              </li>
-              <li>
-                <a href={RULES_URL}>Rules, terms &amp; privacy</a>
-              </li>
-              {LINKEDIN_URL && (
-                <li>
-                  <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-                    LinkedIn · {LINKEDIN_NAME}
-                  </a>
-                </li>
-              )}
-              {CONTACT_EMAIL && (
-                <li>
-                  <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-                </li>
-              )}
-            </ul>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
