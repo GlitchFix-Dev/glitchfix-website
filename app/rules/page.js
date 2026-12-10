@@ -220,7 +220,9 @@ export default function Rules() {
         <Section id="terms" title="7. Terms of use">
           <ul>
             <li>
-              <b>Who can join:</b> you must be 18 or older.
+              <b>Who can join:</b> you must be 18 or older. GlitchFix.Dev is based in the United States, and you can
+              join from anywhere. You&apos;re responsible for following the laws where you live, and the jam tools
+              must be available in your country.
             </li>
             <li>
               <b>What you&apos;re signing up for:</b> a guided learning event. We can change the schedule, session times,
@@ -288,10 +290,16 @@ export default function Rules() {
             once the jam is wrapped up, apart from payment records we must keep. Your contributions to the game stay in
             the public repository, because they&apos;re part of the project.
           </p>
+          <h3 className="policy-h3">Where it&apos;s stored</h3>
+          <p>
+            GlitchFix.Dev is based in the United States, and most of the services we use store data there. If you join
+            from another country, your information will be transferred to and handled in the United States.
+          </p>
           <h3 className="policy-h3">Your choices</h3>
           <p>
-            To see, correct or delete the information we hold about you, message us on <a href={DISCORD_URL}>Discord</a>
-            .
+            To see, correct, export or delete the information we hold about you, message us on{' '}
+            <a href={DISCORD_URL}>Discord</a>. You can do this wherever you live. If your country gives you extra privacy
+            rights, such as under the GDPR in the EU or UK, we&apos;ll respect them.
           </p>
         </Section>
 
@@ -320,6 +328,11 @@ export default function Rules() {
             <li>
               <b>Not a job:</b> taking part doesn&apos;t make you an employee, contractor or partner of GlitchFix.Dev,
               and nobody is paid for their contributions.
+            </li>
+            <li>
+              <b>Which laws apply:</b> GlitchFix.Dev is based in the United States, and these terms are governed by
+              United States law. If you live somewhere else, nothing here takes away consumer rights your local law
+              gives you that can&apos;t be waived.
             </li>
           </ul>
         </Section>
