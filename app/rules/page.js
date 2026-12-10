@@ -142,7 +142,7 @@ export default function Rules() {
           </ul>
           <p>
             To cancel, use your registration on <a href={HOP_URL}>Hop</a>. Refunds go back to the payment method you
-            used there. If you have a question about a refund, message us on <a href={DISCORD_URL}>Discord</a>.
+            used there.
           </p>
         </Section>
 
