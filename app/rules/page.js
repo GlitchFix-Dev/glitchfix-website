@@ -19,6 +19,7 @@ export const metadata = {
 };
 
 const CONTENTS = [
+  ['road', 'Rules of the road'],
   ['fees', 'What your fee covers'],
   ['refunds', 'Refunds'],
   ['tools', 'Tools and access'],
@@ -82,7 +83,48 @@ export default function Rules() {
           </ol>
         </nav>
 
-        <Section id="fees" title="1. What your fee covers">
+        <Section id="road" title="1. Rules of the road">
+          <p>We want this to be a great project for everyone. Here are a few simple rules.</p>
+          <h3 className="policy-h3">Be kind</h3>
+          <p>
+            Be kind and respectful to every participant. Everyone is growing and learning together. See the{' '}
+            <a href="#conduct">code of conduct</a>.
+          </p>
+          <h3 className="policy-h3">Use the tools for the project only</h3>
+          <p>
+            The Claude access, software tools and server we give you are only for working on the jam game. Please
+            don&apos;t use them for personal projects, paid work, automated scraping, heavy use, or anything illegal or
+            malicious. We need that capacity so every team has what it needs. Your access runs for one month from
+            kickoff. After that, the game&apos;s code stays in a public GitHub repository you can always access. See{' '}
+            <a href="#tools">Tools and access</a>.
+          </p>
+          <h3 className="policy-h3">Finish for the {REBATE} rebate</h3>
+          <p>We love rewarding people who finish. You get a {REBATE} gift card after the jam when you:</p>
+          <ul>
+            <li>
+              <b>Stay involved:</b> work with your pod through both sprints, for example by joining check-ins and
+              sharing progress.
+            </li>
+            <li>
+              <b>Finish:</b> present your pod&apos;s part of the game at the final showcase.
+            </li>
+            <li>
+              <b>Follow the rules:</b> be respectful and use the tools fairly.
+            </li>
+          </ul>
+          <p>
+            If you leave partway through or don&apos;t follow these rules, you don&apos;t get the {REBATE} back. If a
+            teammate leaves, everyone who stays and presents still gets theirs.
+          </p>
+          <h3 className="policy-h3">Show your work</h3>
+          <p>
+            Everyone who takes part can use the live game, code, visuals and their case study in their portfolio and job
+            applications. You keep the rights to what you make, and the game is shared under a noncommercial license.
+            See <a href="#license">The project license</a> and <a href="#portfolio">Your work and your portfolio</a>.
+          </p>
+        </Section>
+
+        <Section id="fees" title="2. What your fee covers">
           <p>
             The entry fee is <b>{FEE}</b>, paid when you register on <a href={HOP_URL}>Hop</a>. It covers:
           </p>
@@ -95,14 +137,13 @@ export default function Rules() {
             </li>
             <li>Platform and payment fees from Hop and Stripe.</li>
             <li>
-              A <b>{REBATE} completion rebate</b>, paid as a gift card after the jam, when you work with your pod through
-              both sprints, present your part at the final showcase and follow these rules. If you leave partway through
-              you don&apos;t get the rebate. If a teammate leaves, everyone who stays and presents still gets theirs.
+              A <b>{REBATE} completion rebate</b>, paid as a gift card when you finish (see{' '}
+              <a href="#road">Rules of the road</a>).
             </li>
           </ul>
         </Section>
 
-        <Section id="refunds" title="2. Refunds">
+        <Section id="refunds" title="3. Refunds">
           <ul>
             <li>
               <b>Before the jam starts:</b> cancel any time before the kickoff session and we refund your fee in full.
@@ -126,7 +167,7 @@ export default function Rules() {
           </p>
         </Section>
 
-        <Section id="tools" title="3. Tools and access">
+        <Section id="tools" title="4. Tools and access">
           <p>
             We give you access to Claude (on our Claude Team plan) and the other tools the jam uses, such as GitHub,
             Vercel, Supabase, Linear, PostHog and Figma.
@@ -160,7 +201,7 @@ export default function Rules() {
           </ul>
         </Section>
 
-        <Section id="license" title="4. The project license">
+        <Section id="license" title="5. The project license">
           <p>
             The game&apos;s code is public and released under the{' '}
             <a href={LICENSE_URL}>PolyForm Noncommercial License 1.0.0</a>. In plain terms:
@@ -185,7 +226,7 @@ export default function Rules() {
           </p>
         </Section>
 
-        <Section id="portfolio" title="5. Your work and your portfolio">
+        <Section id="portfolio" title="6. Your work and your portfolio">
           <p>Yes, you can show it. Everyone who takes part can:</p>
           <ul>
             <li>Describe their role and contributions in a portfolio, résumé, LinkedIn or job application.</li>
@@ -199,7 +240,7 @@ export default function Rules() {
           </p>
         </Section>
 
-        <Section id="conduct" title="6. Code of conduct">
+        <Section id="conduct" title="7. Code of conduct">
           <p>
             Be polite, considerate and professional with everyone: participants, coaches and players. Everyone is learning
             together.
@@ -224,7 +265,7 @@ export default function Rules() {
           </p>
         </Section>
 
-        <Section id="terms" title="7. Terms of use">
+        <Section id="terms" title="8. Terms of use">
           <ul>
             <li>
               <b>Who can join:</b> you must be 18 or older. GlitchFix.Dev is based in the United States, and you can
@@ -262,7 +303,7 @@ export default function Rules() {
           </ul>
         </Section>
 
-        <Section id="privacy" title="8. Privacy policy">
+        <Section id="privacy" title="9. Privacy policy">
           <h3 className="policy-h3">What we collect</h3>
           <ul>
             <li>
@@ -310,7 +351,7 @@ export default function Rules() {
           </p>
         </Section>
 
-        <Section id="liability" title="9. Liability and the fine print">
+        <Section id="liability" title="10. Liability and the fine print">
           <ul>
             <li>
               <b>No guarantees:</b> the jam is for learning. We can&apos;t promise a job, a particular result or that the
@@ -344,7 +385,7 @@ export default function Rules() {
           </ul>
         </Section>
 
-        <Section id="agreement" title="10. How you agree">
+        <Section id="agreement" title="11. How you agree">
           <p>
             When the jam starts, we&apos;ll send everyone a short form to agree to these rules, terms and policies.
             You&apos;ll get access to the tools, the GitHub organization and the jam channels once you&apos;ve agreed.
