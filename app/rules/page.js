@@ -53,6 +53,9 @@ export default function Rules() {
         <p className="eyebrow">GlitchFix.Dev AI Game Jam</p>
         <h1 className="h2 policy-h1">Rules, terms and policies</h1>
         <p className="policy-updated">Last updated {LAST_UPDATED}</p>
+        <p className="policy-intro">
+          <b>By taking part, you agree to the rules.</b>
+        </p>
 
         <nav aria-label="On this page" className="policy-toc">
           <p className="policy-toc-title">On this page</p>
