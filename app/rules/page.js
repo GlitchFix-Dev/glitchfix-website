@@ -136,7 +136,7 @@ export default function Rules() {
             </li>
             <li>
               <b>If we remove you</b> under the <a href="#conduct">code of conduct</a>, there&apos;s no refund and no
-              rebate, and your access to everything ends straight away.
+              rebate, and your access to tools and the jam is revoked.
             </li>
           </ul>
           <p>
