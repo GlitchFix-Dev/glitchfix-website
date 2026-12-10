@@ -498,6 +498,10 @@ export default function Rules() {
             By taking part in the jam, you also agree to them.
           </p>
           <p>
+            <b>You need to submit the form before kickoff</b> to get access to the tools and sessions. If you don&apos;t
+            agree, cancel on <a href={HOP_URL}>Hop</a> before kickoff for a full refund.
+          </p>
+          <p>
             Questions about anything here? Ask us on <a href={DISCORD_URL}>Discord</a> before you register.
           </p>
         </Section>
