@@ -257,11 +257,8 @@ export default function Rules() {
               must be available in your country.
             </li>
             <li>
-              <b>What you&apos;re signing up for:</b> a guided learning event. We can change the schedule, session times,
-              tools or format if we need to, and we&apos;ll tell you on Discord.
-            </li>
-            <li>
-              <b>Sessions:</b> we group people in similar time zones and pick times that work for the group.
+              <b>What you&apos;re signing up for:</b> a guided learning event. We group people in similar time zones and
+              set session times that work for each team. We&apos;ll share times and any updates on Discord.
             </li>
             <li>
               <b>No recording:</b> sessions are never recorded, and AI notetakers, transcription bots and recording
