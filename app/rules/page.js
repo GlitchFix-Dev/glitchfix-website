@@ -157,8 +157,8 @@ export default function Rules() {
               <b>If we cancel the jam:</b> you get a full refund.
             </li>
             <li>
-              <b>If we remove you</b> under the <a href="#conduct">code of conduct</a>, we refund your fee and end your
-              access to everything straight away.
+              <b>If we remove you</b> under the <a href="#conduct">code of conduct</a>, there&apos;s no refund and no
+              rebate, and your access to everything ends straight away.
             </li>
           </ul>
           <p>
@@ -257,7 +257,8 @@ export default function Rules() {
           </ul>
           <p>
             <b>Any of these is grounds for immediate removal.</b> If we remove you, we end your access to Claude, every
-            jam tool, the GitHub organization, the Discord and all other parts of the jam, and we refund your fee.
+            jam tool, the GitHub organization, the Discord and all other parts of the jam. There&apos;s no refund and
+            no rebate.
           </p>
           <p>
             <b>To report something</b>, message a GlitchFix.Dev organizer privately on{' '}
