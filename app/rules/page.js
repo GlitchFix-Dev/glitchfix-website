@@ -12,9 +12,10 @@ const ANTHROPIC_USAGE_POLICY_URL = 'https://www.anthropic.com/legal/aup';
 const FEE = '$150';
 const REBATE = '$25';
 const LAST_UPDATED = 'December 10, 2026';
-// The US state whose law governs these terms and whose courts hear disputes, e.g. 'California'.
-// Leave empty until it's decided: the page then just says United States law and skips the venue line.
-const GOVERNING_STATE = '';
+// The US state whose law governs these terms and whose courts hear disputes. Texas law enforces a release of
+// negligence claims only if it says so outright and stands out on the page, so keep the release clause bold and boxed.
+const GOVERNING_STATE = 'Texas';
+const BASED_IN = 'Texas and Wisconsin, in the United States';
 
 export const metadata = {
   title: 'Rules, terms and policies · GlitchFix.Dev AI Game Jam',
@@ -54,7 +55,8 @@ export default function Rules() {
         <h1 className="h2 policy-h1">Rules, terms and policies</h1>
         <p className="policy-updated">Last updated {LAST_UPDATED}</p>
         <p className="policy-intro">
-          <b>By taking part, you agree to the rules.</b>
+          <b>By taking part, you agree to the rules,</b> including the{' '}
+          <a href="#release">release of claims</a> in section 9.
         </p>
 
         <nav aria-label="On this page" className="policy-toc">
@@ -233,7 +235,7 @@ export default function Rules() {
         <Section id="terms" title="7. Terms of use">
           <ul>
             <li>
-              <b>Who can join:</b> you must be 18 or older. GlitchFix.Dev is based in the United States, and you can
+              <b>Who can join:</b> you must be 18 or older. GlitchFix.Dev is based in {BASED_IN}, and you can
               join from anywhere. You&apos;re responsible for following the laws where you live, and the jam tools
               must be available in your country.
             </li>
@@ -295,7 +297,7 @@ export default function Rules() {
           </p>
           <h3 className="policy-h3">Where it&apos;s stored</h3>
           <p>
-            GlitchFix.Dev is based in the United States, and most of the services we use store data there. If you join
+            GlitchFix.Dev is based in {BASED_IN}, and most of the services we use store data there. If you join
             from another country, your information will be transferred to and handled in the United States.
           </p>
           <h3 className="policy-h3">Your choices</h3>
@@ -307,6 +309,16 @@ export default function Rules() {
         </Section>
 
         <Section id="liability" title="9. Liability and the fine print">
+          <div id="release" className="policy-callout">
+            <p>
+              <b>
+                Release of claims: you take part at your own risk. As far as the law allows, you release GlitchFix.Dev,
+                its organizers, coaches and the other participants from any claims that come from taking part in the
+                jam, using the tools or working on the game, including claims based on our negligence. This
+                doesn&apos;t cover gross negligence or intentional misconduct.
+              </b>
+            </p>
+          </div>
           <ul>
             <li>
               <b>No guarantees:</b> we can&apos;t promise a job or the exact results of the build. The goal is to gain
@@ -320,11 +332,6 @@ export default function Rules() {
             <li>
               <b>As is:</b> the game, its code and the jam materials are provided &quot;as is&quot;, without warranties
               of any kind.
-            </li>
-            <li>
-              <b>You take part at your own risk:</b> as far as the law allows, you release GlitchFix.Dev, its organizers,
-              coaches and the other participants from any claims that come from taking part in the jam, using the tools
-              or working on the game. This doesn&apos;t cover gross negligence or intentional misconduct.
             </li>
             <li>
               <b>Limit on our liability:</b> as far as the law allows, our total liability to you for anything related
@@ -351,9 +358,9 @@ export default function Rules() {
               before either of us takes legal action.
             </li>
             <li>
-              <b>Which laws apply:</b> GlitchFix.Dev is based in the United States, and these terms are governed by
-              {GOVERNING_STATE ? ` the laws of ${GOVERNING_STATE} and` : ''} United States law.
-              {GOVERNING_STATE && ` Any legal action must be brought in the courts of ${GOVERNING_STATE}.`} If you live
+              <b>Which laws apply:</b> GlitchFix.Dev is based in {BASED_IN}. These terms are governed by the laws of
+              {' '}{GOVERNING_STATE} and of the United States, and any legal action must be brought in the courts of
+              {' '}{GOVERNING_STATE}. If you live
               somewhere else, nothing here takes away consumer rights your local law gives you that can&apos;t be
               waived.
             </li>
