@@ -10,7 +10,7 @@ const ANTHROPIC_USAGE_POLICY_URL = 'https://www.anthropic.com/legal/aup';
 const FEE = '$150';
 const REBATE = '$25';
 const TOOLS_VALUE = '$85';
-const LAST_UPDATED = 'December 9, 2026';
+const LAST_UPDATED = 'December 10, 2026';
 
 export const metadata = {
   title: 'Rules of the road · GlitchFix.Dev AI Game Jam',
@@ -204,6 +204,7 @@ export default function Rules() {
             <li>Harassment, bullying, threats, or unwanted sexual attention or content.</li>
             <li>Abusing the tools: breaking their rules, using them for anything outside the jam, or misusing shared access.</li>
             <li>Sharing someone&apos;s personal information without their permission.</li>
+            <li>Recording sessions, or bringing an AI notetaker or transcription bot into them.</li>
             <li>Putting hateful, sexual or violent content into the game.</li>
           </ul>
           <p>
@@ -226,8 +227,12 @@ export default function Rules() {
               tools or format if we need to, and we&apos;ll tell you on Discord.
             </li>
             <li>
-              <b>Sessions:</b> we group people in similar time zones and pick times that work for the group. If we
-              record a session, we&apos;ll say so first.
+              <b>Sessions:</b> we group people in similar time zones and pick times that work for the group.
+            </li>
+            <li>
+              <b>No recording:</b> sessions are never recorded, and AI notetakers, transcription bots and recording
+              tools aren&apos;t allowed, from us or from anyone else. We want a space where people feel comfortable
+              trying things out and asking questions.
             </li>
             <li>
               <b>AI-generated work:</b> you&apos;re responsible for what you add to the game, including code and content
