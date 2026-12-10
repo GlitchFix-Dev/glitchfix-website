@@ -137,8 +137,9 @@ export default function Rules() {
               contributing to the game.
             </li>
             <li>
-              <b>For the jam only.</b> Use them for the jam game and your case study. Don&apos;t use them for personal
-              projects, paid work, automated scraping or heavy use that leaves less for other teams.
+              <b>For the project only.</b> Use the tools only to work on the jam game. Don&apos;t use them for anything
+              else, including personal projects, other games, paid work, automated scraping or heavy use that leaves
+              less for other teams.
             </li>
             <li>
               <b>Follow each tool&apos;s own rules</b>, including Anthropic&apos;s{' '}
