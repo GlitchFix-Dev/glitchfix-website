@@ -309,7 +309,7 @@ export default function Home() {
             </ul>
           </div>
           <div className="price-card">
-            <p className="price-label">Entry fee</p>
+            <p className="price-label">Tuition</p>
             <p className="price">
               $1<Glitch delay={1.9}>5</Glitch>0
             </p>

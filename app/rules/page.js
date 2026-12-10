@@ -1,6 +1,6 @@
-// Rules of the road: fees, refunds, tools, license, portfolio use, code of conduct, terms of use,
+// Rules of the road: tuition, refunds, tools, license, portfolio use, code of conduct, terms of use,
 // privacy policy and liability. Participants agree to this page when the jam starts.
-// Facts that change per jam (fee, tool cost, rebate) are constants at the top.
+// Facts that change per jam (tuition, tool cost, rebate) are constants at the top.
 
 import SiteHeader, { Logo } from '../SiteHeader';
 import { HOP_URL, DISCORD_URL } from '../links';
@@ -16,12 +16,12 @@ const LAST_UPDATED = 'December 10, 2026';
 export const metadata = {
   title: 'Rules of the road · GlitchFix.Dev AI Game Jam',
   description:
-    'Fees, refunds, tool access, the project license, portfolio use, code of conduct, terms of use and privacy policy for the GlitchFix.Dev AI Game Jam.',
+    'Tuition, refunds, tool access, the project license, portfolio use, code of conduct, terms of use and privacy policy for the GlitchFix.Dev AI Game Jam.',
 };
 
 const CONTENTS = [
   ['road', 'Rules of the road'],
-  ['fees', 'What your fee covers'],
+  ['fees', 'What your tuition covers'],
   ['refunds', 'Refunds'],
   ['tools', 'Tools and access'],
   ['license', 'The project license'],
@@ -105,9 +105,9 @@ export default function Rules() {
           </p>
         </Section>
 
-        <Section id="fees" title="2. What your fee covers">
+        <Section id="fees" title="2. What your tuition covers">
           <p>
-            The entry fee is <b>{FEE}</b>, paid when you register on <a href={HOP_URL}>Hop</a>. It covers:
+            Tuition is <b>{FEE}</b>, paid when you register on <a href={HOP_URL}>Hop</a>. It covers:
           </p>
           <ul>
             <li>14 live hours of sessions and office hours over two weeks.</li>
@@ -127,7 +127,7 @@ export default function Rules() {
         <Section id="refunds" title="3. Refunds">
           <ul>
             <li>
-              <b>Before the jam starts:</b> cancel any time before the kickoff session and we refund your fee in full.
+              <b>Before the jam starts:</b> cancel any time before the kickoff session and we refund your tuition in full.
             </li>
             <li>
               <b>After the jam starts:</b> no refunds. By then we&apos;ve paid Hop and Stripe fees and set up paid tool
@@ -351,7 +351,7 @@ export default function Rules() {
             </li>
             <li>
               <b>Limit on our liability:</b> as far as the law allows, our total liability to you for anything related
-              to the jam is limited to the fee you paid.
+              to the jam is limited to the tuition you paid.
             </li>
             <li>
               <b>Your responsibility:</b> you&apos;re responsible for what you contribute and how you use the tools. If
