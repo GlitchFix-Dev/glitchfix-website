@@ -1611,6 +1611,18 @@ body {
   font-size: 14px;
   color: var(--text-muted);
 }
+.policy-callout {
+  scroll-margin-top: 96px;
+  margin: 0 0 24px;
+  padding: 16px 20px;
+  border: 2px solid var(--line);
+  border-left: 4px solid var(--lime);
+  border-radius: 8px;
+  color: var(--text);
+}
+.policy .policy-callout p {
+  margin: 0;
+}
 .policy-intro {
   margin: 0 0 40px;
   font-size: 18px;
