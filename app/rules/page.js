@@ -325,8 +325,9 @@ export default function Rules() {
         <Section id="liability" title="10. Liability and the fine print">
           <ul>
             <li>
-              <b>No guarantees:</b> the jam is for learning. We can&apos;t promise a job, a particular result or that the
-              game will succeed.
+              <b>No guarantees:</b> we can&apos;t promise a job or the exact results of the build. The goal is to gain
+              experience: with the tech stack, owning your work, making decisions, working in a team, shipping and
+              being responsible for outcomes.
             </li>
             <li>
               <b>Third-party tools:</b> the tools we use are run by other companies. We&apos;re not responsible for
