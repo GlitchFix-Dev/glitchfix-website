@@ -150,7 +150,8 @@ export default function Rules() {
         <Section id="tools" title="4. Tools and access">
           <p>
             We give you access to Claude (on our Claude Team plan) and the other tools the jam uses, such as GitHub,
-            Vercel, Supabase, Linear, PostHog and Figma.
+            Vercel, Supabase, Linear, PostHog and Figma. These are tools many companies use every day, or close
+            equivalents of them, so you get used to the concepts you&apos;ll meet on the job.
           </p>
           <ul>
             <li>
