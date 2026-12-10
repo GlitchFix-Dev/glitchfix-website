@@ -24,7 +24,7 @@ const DATES = 'Dates announced once the jam fills';
 
 const TAKEAWAYS = [
   ['A live game', ' with real players'],
-  ['Code you own', ''],
+  ['Code you can show', ''],
   ['A case study', ' with real metrics'],
   ['Confidence', ' to present your decisions'],
 ];
