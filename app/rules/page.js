@@ -1,6 +1,6 @@
 // Rules of the road: tuition, refunds, tools, license, portfolio use, code of conduct, terms of use,
 // privacy policy and liability. Participants agree to this page when the jam starts.
-// Facts that change per jam (tuition, tool cost, rebate) are constants at the top.
+// Facts that change per jam (tuition, rebate) are constants at the top.
 
 import SiteHeader, { Logo } from '../SiteHeader';
 import { HOP_URL, DISCORD_URL } from '../links';
@@ -10,7 +10,6 @@ const ANTHROPIC_USAGE_POLICY_URL = 'https://www.anthropic.com/legal/aup';
 
 const FEE = '$150';
 const REBATE = '$25';
-const TOOLS_VALUE = '$85';
 const LAST_UPDATED = 'December 10, 2026';
 
 export const metadata = {
@@ -113,7 +112,7 @@ export default function Rules() {
             <li>14 live hours of sessions and office hours over two weeks.</li>
             <li>Coaching from two experienced designers, in sessions and on Discord.</li>
             <li>
-              About {TOOLS_VALUE} of tools and hosting for one month, including a seat on our Claude Team plan (see{' '}
+              All the tools and hosting you&apos;ll need for one month, including a seat on our Claude Team plan (see{' '}
               <a href="#tools">Tools and access</a>).
             </li>
             <li>Platform and payment fees from Hop and Stripe.</li>

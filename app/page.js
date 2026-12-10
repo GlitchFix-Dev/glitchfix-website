@@ -87,7 +87,7 @@ const INCLUDED = [
   '14 live hours of sessions and office hours',
   'Coaching from two experienced designers',
   'Discord support between sessions',
-  '$85 in tools and hosting, including a month of Claude',
+  'All the tools and hosting you need, including a month of Claude',
   '$25 back when you finish with your pod',
 ];
 
