@@ -261,9 +261,10 @@ export default function Rules() {
               set session times that work for each team. We&apos;ll share times and any updates on Discord.
             </li>
             <li>
-              <b>No recording:</b> sessions are never recorded, and AI notetakers, transcription bots and recording
-              tools aren&apos;t allowed, from us or from anyone else. We want a space where people feel comfortable
-              trying things out and asking questions.
+              <b>No recording:</b> no recording, AI notetakers, transcription bots or recording tools in the live
+              sessions and office hours. We want a space where people feel comfortable trying things out and asking
+              questions. If your team meets outside the 14 live hours, you must get the consent of everyone in the
+              session before recording or using an AI notetaker.
             </li>
             <li>
               <b>AI-generated work:</b> you&apos;re responsible for what you add to the game, including code and content
