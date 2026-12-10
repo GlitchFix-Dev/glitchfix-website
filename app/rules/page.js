@@ -12,6 +12,9 @@ const ANTHROPIC_USAGE_POLICY_URL = 'https://www.anthropic.com/legal/aup';
 const FEE = '$150';
 const REBATE = '$25';
 const LAST_UPDATED = 'December 10, 2026';
+// The US state whose law governs these terms and whose courts hear disputes, e.g. 'California'.
+// Leave empty until it's decided: the page then just says United States law and skips the venue line.
+const GOVERNING_STATE = '';
 
 export const metadata = {
   title: 'Rules, terms and policies · GlitchFix.Dev AI Game Jam',
@@ -309,25 +312,48 @@ export default function Rules() {
               their outages, changes or the way they handle your data.
             </li>
             <li>
-              <b>As is:</b> the game, its code and the jam materials are provided &quot;as is&quot;, without warranties.
+              <b>As is:</b> the game, its code and the jam materials are provided &quot;as is&quot;, without warranties
+              of any kind.
+            </li>
+            <li>
+              <b>You take part at your own risk:</b> as far as the law allows, you release GlitchFix.Dev, its organizers,
+              coaches and the other participants from any claims that come from taking part in the jam, using the tools
+              or working on the game. This doesn&apos;t cover gross negligence or intentional misconduct.
             </li>
             <li>
               <b>Limit on our liability:</b> as far as the law allows, our total liability to you for anything related
               to the jam is limited to the tuition you paid.
             </li>
             <li>
+              <b>No indirect losses:</b> as far as the law allows, we&apos;re not liable for indirect or consequential
+              losses, such as lost profits, lost data, or lost job or business opportunities, even if we knew they were
+              possible.
+            </li>
+            <li>
               <b>Your responsibility:</b> you&apos;re responsible for what you contribute and how you use the tools. If
-              your contribution or your use of the tools breaks the law or someone else&apos;s rights, that&apos;s on
-              you, not on GlitchFix.Dev or the other participants.
+              your contribution, your use of the tools or your breaking these rules leads to a claim against
+              GlitchFix.Dev, its organizers, coaches or the other participants, you agree to cover the costs, including
+              reasonable legal fees.
             </li>
             <li>
               <b>You&apos;re a participant:</b> you join the jam as a participant in a learning event, not as an
               employee or contractor of GlitchFix.Dev.
             </li>
             <li>
+              <b>Talk to us first:</b> if you have a dispute with us, message an organizer on{' '}
+              <a href={DISCORD_URL}>Discord</a> first. We both agree to try in good faith to settle it within 30 days
+              before either of us takes legal action.
+            </li>
+            <li>
               <b>Which laws apply:</b> GlitchFix.Dev is based in the United States, and these terms are governed by
-              United States law. If you live somewhere else, nothing here takes away consumer rights your local law
-              gives you that can&apos;t be waived.
+              {GOVERNING_STATE ? ` the laws of ${GOVERNING_STATE} and` : ''} United States law.
+              {GOVERNING_STATE && ` Any legal action must be brought in the courts of ${GOVERNING_STATE}.`} If you live
+              somewhere else, nothing here takes away consumer rights your local law gives you that can&apos;t be
+              waived.
+            </li>
+            <li>
+              <b>If part of this doesn&apos;t hold up:</b> if a court finds any part of these terms can&apos;t be
+              enforced, the rest still applies.
             </li>
           </ul>
         </Section>
