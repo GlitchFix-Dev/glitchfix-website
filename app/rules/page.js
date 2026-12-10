@@ -11,6 +11,7 @@ const ANTHROPIC_USAGE_POLICY_URL = 'https://www.anthropic.com/legal/aup';
 
 const FEE = '$150';
 const REBATE = '$25';
+const GIFT_CARD_TYPE = 'Amazon';
 const LAST_UPDATED = 'December 10, 2026';
 // The US state whose law governs these terms and whose courts hear disputes. Texas law enforces a release of
 // negligence claims only if it says so outright and stands out on the page, so keep the release clause bold and boxed.
@@ -45,6 +46,19 @@ function Section({ id, title, children }) {
   );
 }
 
+// How to reach us, for privacy requests and legal notices: Discord until CONTACT_EMAIL is set in links.js, then email.
+function ContactUs() {
+  return CONTACT_EMAIL ? (
+    <>
+      email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+    </>
+  ) : (
+    <>
+      message an organizer on <a href={DISCORD_URL}>Discord</a>
+    </>
+  );
+}
+
 export default function Rules() {
   return (
     <>
@@ -54,10 +68,15 @@ export default function Rules() {
         <p className="eyebrow">GlitchFix.Dev AI Game Jam</p>
         <h1 className="h2 policy-h1">Rules, terms and policies</h1>
         <p className="policy-updated">Last updated {LAST_UPDATED}</p>
-        <p className="policy-intro">
-          <b>By taking part, you agree to the rules,</b> including the{' '}
-          <a href="#release">release of claims</a> in section 9.
-        </p>
+        <div className="policy-callout">
+          <p>
+            <b>
+              These rules are an agreement between you and GlitchFix.Dev (&quot;we&quot;, &quot;us&quot;). By registering or taking part, you agree to them, including the{' '}
+              <a href="#release">release of claims and limit on liability in section 9</a>, which give up some of your
+              legal rights.
+            </b>
+          </p>
+        </div>
 
         <nav aria-label="On this page" className="policy-toc">
           <p className="policy-toc-title">On this page</p>
@@ -97,12 +116,16 @@ export default function Rules() {
               <b>Finish:</b> present your pod&apos;s part of the game at the final showcase.
             </li>
             <li>
-              <b>Follow the rules:</b> be respectful and use the tools fairly.
+              <b>Follow the rules:</b> you haven&apos;t been removed under the <a href="#conduct">code of conduct</a>.
             </li>
           </ul>
           <p>
-            If you leave partway through or don&apos;t follow these rules, you don&apos;t get the {REBATE} back. If a
-            teammate leaves, everyone who stays and presents still gets theirs.
+            The rebate is a reward for finishing, not a refund of tuition. If you leave partway through or are removed
+            under the code of conduct, you don&apos;t get the rebate. If a teammate leaves, everyone who stays and
+            presents still gets theirs. If you can&apos;t present because of illness, an emergency or something else
+            outside your control, tell an organizer and we&apos;ll work out another way for you to qualify. We send
+            the rebate as an {GIFT_CARD_TYPE} gift card to your registered email within 5 business days of you completing
+            the jam.
           </p>
         </Section>
 
@@ -124,12 +147,18 @@ export default function Rules() {
             </li>
           </ul>
           <p>
+            <b>If you live in the EU or UK</b>, you normally have 14 days to cancel an online purchase. By registering
+            for a jam that starts within those 14 days, you ask us to start the service early, and you accept that once
+            kickoff starts you lose that right to cancel.
+          </p>
+          <p>
             To cancel, use your registration on <a href={HOP_URL}>Hop</a>. Refunds go back to the payment method you
             used there.
           </p>
           <p>
-            <b>Please don&apos;t file a chargeback.</b> Disputing the charge with your bank or card company instead of
-            following this refund policy breaks these terms, and we&apos;ll end your access to the jam.
+            <b>If something&apos;s wrong with a charge</b>, please message us first so we can fix it quickly. If you
+            open a dispute with your bank or card company, we may pause your access to the jam and the tools while
+            it&apos;s open.
           </p>
         </Section>
 
@@ -141,8 +170,8 @@ export default function Rules() {
           </p>
           <ul>
             <li>
-              <b>For one month from kickoff.</b> That covers the two-week jam and the month after, when you can keep
-              contributing to the game.
+              <b>For one month from kickoff.</b> That covers the two-week jam and about two weeks after, when you
+              can keep contributing to the game.
             </li>
             <li>
               <b>For the project only.</b> Use the tools only to work on the jam game. Don&apos;t use them for anything
@@ -161,6 +190,10 @@ export default function Rules() {
             </li>
             <li>
               <b>Keep logins to yourself.</b> Don&apos;t share your seat or invite people outside the jam.
+            </li>
+            <li>
+              <b>Your activity is visible to us.</b> Your Claude seat is part of our Team plan, and as admins we can
+              see or export conversations on it. The same goes for our accounts on the other tools. Don&apos;t put anything into them that you wouldn&apos;t want the organizers to see.
             </li>
             <li>
               <b>When the month ends</b>, we remove you from our tool accounts. To keep working on the game, use your own
@@ -183,10 +216,25 @@ export default function Rules() {
             <li>Copies and changed versions must keep the license and the credit to the GlitchFix.Dev contributors.</li>
           </ul>
           <p>
-            <b>Your contributions:</b> you keep the copyright to what you make. By contributing code, art, sound, writing
-            or anything else to the project, you license it to everyone under the same terms, and you confirm it&apos;s
-            yours to share. Don&apos;t add anything you don&apos;t have the rights to, such as copied art, music or
-            code with an incompatible license.
+            <b>Your contributions:</b> you keep whatever copyright you have in what you make. By contributing code, art,
+            sound, writing or anything else to the project, you license it to everyone under the PolyForm Noncommercial
+            License 1.0.0, and you confirm you have the right to do that. Don&apos;t add anything you don&apos;t have the
+            rights to, such as copied art, music or code with an incompatible license.
+          </p>
+          <p>
+            <b>AI-generated work:</b> because the jam&apos;s tools, including Claude, run on our accounts, the tool
+            companies may treat us as the owner of what they generate. We don&apos;t claim it. Any rights we have in it
+            are licensed to everyone under the same noncommercial license, so it&apos;s treated the same as everything
+            else in the project. Some purely AI-generated material may not be protected by copyright at all.
+          </p>
+          <p>
+            <b>Nobody owns the game:</b> there are no shares or ownership stakes in the game, for participants, coaches
+            or us. It&apos;s free for everyone to use under the license, and nobody can use it commercially or include
+            it in anything paid.
+          </p>
+          <p>
+            <b>Our name:</b> the license covers the code, not the GlitchFix.Dev name or logo. Don&apos;t use them in a
+            way that suggests we endorse a copy or a changed version.
           </p>
           <p>
             Because it doesn&apos;t allow commercial use, this is technically a <i>source-available</i> license rather
@@ -196,8 +244,9 @@ export default function Rules() {
 
         <Section id="portfolio" title="5. Your work and your portfolio">
           <p>
-            Everyone who takes part shares ownership of the game and keeps access to the code, to use in a portfolio or
-            to keep building on for personal use.
+            Everyone who takes part can use the game and its code under the <a href="#license">project license</a>, and
+            keeps access to the public repository to keep building on it for personal use. There are no ownership shares
+            in the game. It&apos;s free and open for everyone under the license, and nobody can use it commercially.
           </p>
           <p>
             <b>Nothing from the jam is off limits for your case study.</b> You can show anything your team made, the
@@ -205,8 +254,11 @@ export default function Rules() {
             portfolio, résumé, LinkedIn, job applications, interviews and posts.
           </p>
           <p>
-            The one thing to keep out is other people&apos;s personal details. Showing your work isn&apos;t commercial
-            use.
+            The one thing to keep out is other people&apos;s personal details. Every contributor gives every other
+            participant permission to show their contributions, as part of the team&apos;s work, in portfolios, case
+            studies, résumés, job applications, interviews and posts. Showing the game this way to describe your
+            experience isn&apos;t commercial use of it. You still can&apos;t sell it, charge for it, or include it in a
+            paid product, service or client project.
           </p>
         </Section>
 
@@ -245,7 +297,8 @@ export default function Rules() {
             <li>
               <b>Who can join:</b> you must be 18 or older. GlitchFix.Dev is based in {BASED_IN}, and you can
               join from anywhere. You&apos;re responsible for following the laws where you live, and the jam tools
-              must be available in your country.
+              must be available in your country. You can&apos;t join if you&apos;re in a country or region under
+              comprehensive US sanctions, or if you&apos;re on a US government restricted-parties list.
             </li>
             <li>
               <b>What you&apos;re signing up for:</b> a guided learning event. We group people in similar time zones and
@@ -270,16 +323,24 @@ export default function Rules() {
               and everything you add. Don&apos;t commit passwords, API keys or other secrets.
             </li>
             <li>
-              <b>Players:</b> if your part of the game collects anything from players, such as analytics in PostHog,
-              keep it to what the game needs and tell players about it.
+              <b>Players:</b> don&apos;t add anything that collects information from players unless an organizer
+              approves it. We&apos;re responsible for player data. We&apos;ll publish the game&apos;s player privacy
+              notice before it launches.
             </li>
             <li>
-              <b>Changes:</b> these policies are subject to change. We&apos;ll share any updates on Discord.
+              <b>Changes:</b> we may update these policies. We&apos;ll post updates on Discord and email you about any
+              important change. Changes don&apos;t apply to a jam you&apos;ve already paid for unless they&apos;re in
+              your favor or you agree to them. If you don&apos;t agree with a change made before your jam&apos;s kickoff,
+              you can cancel for a full refund.
             </li>
           </ul>
         </Section>
 
         <Section id="privacy" title="8. Privacy policy">
+          <p>
+            GlitchFix.Dev is responsible for the information described here. To reach us about
+            it, <ContactUs />.
+          </p>
           <h3 className="policy-h3">What we collect</h3>
           <ul>
             <li>
@@ -312,10 +373,26 @@ export default function Rules() {
             GlitchFix.Dev is based in {BASED_IN}, and most of the services we use store data there. If you join
             from another country, your information will be transferred to and handled in the United States.
           </p>
+          <h3 className="policy-h3">How long we keep it</h3>
+          <p>
+            We keep registration, agreement and payment records for up to 7 years after the jam, for tax and legal
+            reasons. We delete other information, such as your time zone, within 90 days of your access ending. We remove
+            you from the tool accounts when your access ends. Your contributions and username stay in the public
+            repository&apos;s history.
+          </p>
+          <h3 className="policy-h3">Keeping it safe</h3>
+          <p>
+            We limit access to organizers who need it and rely on the security of the services listed above. No system is
+            perfectly secure.
+          </p>
+          <h3 className="policy-h3">Legal basis (EU and UK)</h3>
+          <p>
+            We use your information to perform our agreement with you (running the jam) and to meet legal obligations (tax
+            and payment records).
+          </p>
           <h3 className="policy-h3">Your choices</h3>
           <p>
-            To see, correct, export or delete the information we hold about you, message us on{' '}
-            <a href={DISCORD_URL}>Discord</a>. You can do this wherever you live. If your country gives you extra privacy
+            To see, correct, export or delete the information we hold about you, <ContactUs />. You can do this wherever you live. If your country gives you extra privacy
             rights, such as under the GDPR in the EU or UK, we&apos;ll respect them.
           </p>
         </Section>
@@ -365,9 +442,11 @@ export default function Rules() {
             </li>
             <li>
               <b>Your responsibility:</b> you&apos;re responsible for what you contribute and how you use the tools. If
-              your contribution, your use of the tools or your breaking these rules leads to a claim against
-              GlitchFix.Dev, its organizers, coaches or the other participants, you agree to cover the costs, including
-              reasonable legal fees.
+              your contribution, your use of the tools or your breaking these rules leads to a claim by someone
+              else against GlitchFix.Dev, its organizers, coaches or the other participants, you agree to cover the
+              resulting costs, including reasonable legal fees, except to the extent the claim was caused by our own
+              negligence or misconduct. We&apos;ll tell you promptly about any such claim and let you take part in
+              responding to it.
             </li>
             <li>
               <b>You&apos;re a participant:</b> you join the jam as a participant in a learning event, not as an
@@ -379,28 +458,35 @@ export default function Rules() {
               before either of us takes legal action.
             </li>
             <li>
-              <b>Notices:</b> send any formal or legal notice to us{' '}
-              {CONTACT_EMAIL ? (
-                <>
-                  by email at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-                </>
-              ) : (
-                <>
-                  as a direct message to an organizer on <a href={DISCORD_URL}>Discord</a>
-                </>
-              )}
-              . We&apos;ll send notices to you at the email you registered with on Hop.
+              <b>Notices:</b> to send us a formal or legal notice, <ContactUs />. We&apos;ll send
+              notices to you at the email you registered with on Hop.
             </li>
             <li>
               <b>Which laws apply:</b> GlitchFix.Dev is based in {BASED_IN}. These terms are governed by the laws of
-              {' '}{GOVERNING_STATE} and of the United States, and any legal action must be brought in the courts of
-              {' '}{GOVERNING_STATE}. If you live
-              somewhere else, nothing here takes away consumer rights your local law gives you that can&apos;t be
+              the State of {GOVERNING_STATE} and applicable US federal law, regardless of where you live or where a
+              dispute arises. Any legal action must be brought in the state or federal courts located in{' '}
+              {GOVERNING_STATE}, except that either of us can bring a qualifying claim in
+              small-claims court. If you live somewhere else, nothing here takes away consumer rights your local law gives you that can&apos;t be
               waived.
             </li>
             <li>
               <b>If part of this doesn&apos;t hold up:</b> if a court finds any part of these terms can&apos;t be
               enforced, the rest still applies.
+            </li>
+            <li>
+              <b>Whole agreement:</b> these rules, terms and policies are the whole agreement between you and us about
+              the jam. If anything in Hop&apos;s terms conflicts with them, these win as between you and us.
+            </li>
+            <li>
+              <b>What continues after the jam:</b> the project license, your contribution terms, the release of claims,
+              the limits on liability and your responsibility for claims continue after the jam ends or your access ends.
+            </li>
+            <li>
+              <b>Transfer:</b> you can&apos;t transfer your place or these terms to someone else without our OK. We can
+              transfer them to whoever takes over running the jam.
+            </li>
+            <li>
+              <b>No waiver:</b> if we don&apos;t enforce something right away, we can still enforce it later.
             </li>
           </ul>
         </Section>
