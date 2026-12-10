@@ -142,6 +142,11 @@ export default function Rules() {
               less for other teams.
             </li>
             <li>
+              <b>Nothing illegal or malicious.</b> Never use the tools, the game or its code for anything illegal or
+              harmful, such as malware, hacking, fraud, phishing, spam, collecting people&apos;s data without
+              permission, or attacking other systems.
+            </li>
+            <li>
               <b>Follow each tool&apos;s own rules</b>, including Anthropic&apos;s{' '}
               <a href={ANTHROPIC_USAGE_POLICY_URL}>Usage Policy</a> for Claude.
             </li>
@@ -206,6 +211,7 @@ export default function Rules() {
             <li>Abusing the tools: breaking their rules, using them for anything outside the jam, or misusing shared access.</li>
             <li>Sharing someone&apos;s personal information without their permission.</li>
             <li>Recording sessions, or bringing an AI notetaker or transcription bot into them.</li>
+            <li>Using the tools, the game or its code for anything illegal or malicious.</li>
             <li>Putting hateful, sexual or violent content into the game.</li>
           </ul>
           <p>
