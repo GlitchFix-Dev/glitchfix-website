@@ -1593,7 +1593,7 @@ body {
     0 18px 48px rgba(198, 244, 50, 0.18);
 }
 
-/* Rules of the road page (app/rules/page.js): long-form text, kept to a readable line length. */
+/* Rules page (app/rules/page.js): long-form text, kept to a readable line length. */
 .policy {
   max-width: 780px;
   padding-top: 72px;
