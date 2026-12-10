@@ -2,8 +2,9 @@
 // privacy policy and liability. Participants agree to this page when the jam starts.
 // Facts that change per jam (fee, tool cost, rebate) are constants at the top.
 
-const DISCORD_URL = 'https://discord.gg/pFPkVTbEX';
-const HOP_URL = 'https://hop.designbuddies.community/group-sessions/b5de26a3-4bd3-44d9-80d5-dbcec1ede15d';
+import SiteHeader, { Logo } from '../SiteHeader';
+import { HOP_URL, DISCORD_URL } from '../links';
+
 const LICENSE_URL = 'https://polyformproject.org/licenses/noncommercial/1.0.0/';
 const ANTHROPIC_USAGE_POLICY_URL = 'https://www.anthropic.com/legal/aup';
 
@@ -44,32 +45,11 @@ function Section({ id, title, children }) {
 export default function Rules() {
   return (
     <>
-      <header className="site-header">
-        <div className="wrap header-row">
-          <a href="/" className="logo policy-logo">
-            <span>
-              GlitchFix<span className="lime">.Dev</span>
-            </span>
-          </a>
-          <nav aria-label="Main" className="nav">
-            <a href="/" className="nav-link">
-              Back to the jam
-            </a>
-            <a href={DISCORD_URL} className="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">
-              Join the Discord
-            </a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main className="wrap policy">
         <p className="eyebrow">Rules of the road</p>
         <h1 className="h2 policy-h1">Rules, terms and policies</h1>
-        <p className="policy-lede">
-          We want the jam to be great for everyone. This page explains what you pay for, how refunds work, who can use
-          the game, how we expect people to treat each other, and what we do with your information. When the jam
-          starts, everyone agrees to it before they get access.
-        </p>
         <p className="policy-updated">Last updated {LAST_UPDATED}</p>
 
         <nav aria-label="On this page" className="policy-toc">
@@ -401,7 +381,7 @@ export default function Rules() {
         <div className="wrap footer-row">
           <p>
             <span className="footer-logo">
-              GlitchFix<span className="lime">.Dev</span>
+              <Logo />
             </span>{' '}
             · A guided AI game build for designers, hosted on Hop
           </p>
