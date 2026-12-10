@@ -74,8 +74,8 @@ export default function Rules() {
           <p>
             The Claude access, software tools and server we give you are only for working on the jam game, not
             for personal projects, paid work, automated scraping or heavy use. We need that capacity so every team has
-            what it needs. Using the tools, the game or its code for anything illegal or malicious will not be
-            tolerated: you will be removed from the jam right away, with no refund. Your access runs for one month from
+            what it needs. Using the jam, the game, its code or any of the tools for anything illegal or malicious,
+            at any time, will not be tolerated: you will be removed from the jam right away, with no refund. Your access runs for one month from
             kickoff. After that, the game&apos;s code stays in a public GitHub repository you can always access. See{' '}
             <a href="#tools">Tools and access</a>.
           </p>
@@ -164,8 +164,8 @@ export default function Rules() {
               less for other teams.
             </li>
             <li>
-              <b>Nothing illegal or malicious.</b> Never use the tools, the game or its code for anything illegal or
-              harmful, such as malware, hacking, fraud, phishing, spam, collecting people&apos;s data without
+              <b>Nothing illegal or malicious.</b> Never use the jam, the game, its code or any of the tools for
+              anything illegal or malicious, at any time, such as malware, hacking, fraud, phishing, spam, collecting people&apos;s data without
               permission, or attacking other systems. This will not be tolerated. It means immediate removal from the jam
               with no refund, and we cut off your access to the tools, the Discord and everything else.
             </li>
@@ -234,7 +234,7 @@ export default function Rules() {
             <li>Abusing the tools: breaking their rules, using them for anything outside the jam, or misusing shared access.</li>
             <li>Sharing someone&apos;s personal information without their permission.</li>
             <li>Recording sessions, or bringing an AI notetaker or transcription bot into them.</li>
-            <li>Using the tools, the game or its code for anything illegal or malicious.</li>
+            <li>Using the jam, the game, its code or any of the tools for anything illegal or malicious, at any time.</li>
             <li>Putting hateful, sexual or violent content into the game.</li>
           </ul>
           <p>
