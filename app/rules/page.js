@@ -98,8 +98,8 @@ export default function Rules() {
           </p>
           <h3 className="policy-h3">Show your work</h3>
           <p>
-            Everyone shares ownership of the game and has access to the code, for portfolios and personal use. You own
-            what you did, and nothing from the jam is off limits for your case study. See{' '}
+            Everyone shares ownership of the game and has access to the code, for portfolios and personal use. Nothing
+            from the jam is off limits for your case study. See{' '}
             <a href="#portfolio">Your work and your portfolio</a>.
           </p>
         </Section>
@@ -211,7 +211,7 @@ export default function Rules() {
         <Section id="portfolio" title="6. Your work and your portfolio">
           <p>
             Everyone who takes part shares ownership of the game and keeps access to the code, to use in a portfolio or
-            to keep building on for personal use. You own what you did.
+            to keep building on for personal use.
           </p>
           <p>
             <b>Nothing from the jam is off limits for your case study.</b> You can show anything your team made, the
