@@ -346,8 +346,8 @@ export default function Rules() {
               you, not on GlitchFix.Dev or the other participants.
             </li>
             <li>
-              <b>Not a job:</b> taking part doesn&apos;t make you an employee, contractor or partner of GlitchFix.Dev,
-              and nobody is paid for their contributions.
+              <b>You&apos;re a participant:</b> you join the jam as a participant in a learning event, not as an
+              employee or contractor of GlitchFix.Dev.
             </li>
             <li>
               <b>Which laws apply:</b> GlitchFix.Dev is based in the United States, and these terms are governed by
