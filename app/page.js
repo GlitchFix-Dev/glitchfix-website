@@ -112,6 +112,13 @@ const FAQ = [
   ],
   ["I don't have a pod. Is that OK?", "Most people don't. We'll place you in one at kickoff."],
   ['What if I miss a session?', 'Let your pod know and catch up on Discord.'],
+  [
+    'Where are the rules, refunds and terms?',
+    <>
+      Everything is on the <a href={RULES_URL}>rules page</a>: the rules of the road, what your tuition covers, refunds,
+      tools, portfolio use, the code of conduct, terms of use and privacy policy.
+    </>,
+  ],
 ];
 
 function Bullet() {
