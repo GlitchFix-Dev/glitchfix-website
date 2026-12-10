@@ -297,10 +297,6 @@ export default function Rules() {
             <li>
               <b>To give you tool access:</b> your email, and usernames for Discord, GitHub and the other tools.
             </li>
-            <li>
-              <b>When you visit this website:</b> no tracking or analytics. Our host, Vercel, keeps standard server logs
-              (such as IP address and browser type) for security.
-            </li>
           </ul>
           <h3 className="policy-h3">How we use it</h3>
           <p>
