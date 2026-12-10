@@ -99,9 +99,9 @@ export default function Rules() {
           </p>
           <h3 className="policy-h3">Show your work</h3>
           <p>
-            Everyone who takes part can use the live game, code, visuals and their case study in their portfolio and job
-            applications. You keep the rights to what you make, and the game is shared under a noncommercial license.
-            See <a href="#license">The project license</a> and <a href="#portfolio">Your work and your portfolio</a>.
+            Everyone shares ownership of the game and has access to the code, for portfolios and personal use. You own
+            what you did, and nothing from the jam is off limits for your case study. See{' '}
+            <a href="#portfolio">Your work and your portfolio</a>.
           </p>
         </Section>
 
@@ -209,16 +209,18 @@ export default function Rules() {
         </Section>
 
         <Section id="portfolio" title="6. Your work and your portfolio">
-          <p>Yes, you can show it. Everyone who takes part can:</p>
-          <ul>
-            <li>Describe their role and contributions in a portfolio, résumé, LinkedIn or job application.</li>
-            <li>Show the live game, screenshots, video, the code and their case study.</li>
-            <li>Talk about it in interviews and in public posts.</li>
-          </ul>
           <p>
-            Please be accurate about what you did and credit your pod. Don&apos;t share other participants&apos;
-            personal details, or private Discord messages, without their OK. Showing your work in a portfolio
-            isn&apos;t commercial use.
+            Everyone who takes part shares ownership of the game and keeps access to the code, to use in a portfolio or
+            to keep building on for personal use. You own what you did.
+          </p>
+          <p>
+            <b>Nothing from the jam is off limits for your case study.</b> You can show anything your team made, the
+            live game, the code, the art and the process, and talk about everything you did together, in your
+            portfolio, résumé, LinkedIn, job applications, interviews and posts.
+          </p>
+          <p>
+            The one thing to keep out is other people&apos;s personal details. Showing your work isn&apos;t commercial
+            use.
           </p>
         </Section>
 
