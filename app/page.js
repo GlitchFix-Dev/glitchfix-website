@@ -290,6 +290,10 @@ export default function Home() {
                 <li key={tool}>{tool}</li>
               ))}
             </ul>
+            <p className="note">
+              Many companies use these tools every day. Where we swap one out, it&apos;s for a close equivalent, so you
+              learn the concepts you&apos;ll meet on the job.
+            </p>
           </div>
         </section>
 
