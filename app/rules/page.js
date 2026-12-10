@@ -1,4 +1,4 @@
-// Rules of the road: tuition, refunds, tools, license, portfolio use, code of conduct, terms of use,
+// Rules, terms and policies: tuition, refunds, tools, license, portfolio use, code of conduct, terms of use,
 // privacy policy and liability. Participants agree to this page when the jam starts.
 // Facts that change per jam (tuition, rebate) are constants at the top.
 
@@ -14,13 +14,12 @@ const REBATE = '$25';
 const LAST_UPDATED = 'December 10, 2026';
 
 export const metadata = {
-  title: 'Rules of the road · GlitchFix.Dev AI Game Jam',
+  title: 'Rules, terms and policies · GlitchFix.Dev AI Game Jam',
   description:
     'Tuition, refunds, tool access, the project license, portfolio use, code of conduct, terms of use and privacy policy for the GlitchFix.Dev AI Game Jam.',
 };
 
 const CONTENTS = [
-  ['road', 'Rules of the road'],
   ['fees', 'What your tuition covers'],
   ['refunds', 'Refunds'],
   ['tools', 'Tools and access'],
@@ -48,7 +47,7 @@ export default function Rules() {
       <SiteHeader />
 
       <main className="wrap policy">
-        <p className="eyebrow">Rules of the road</p>
+        <p className="eyebrow">GlitchFix.Dev AI Game Jam</p>
         <h1 className="h2 policy-h1">Rules, terms and policies</h1>
         <p className="policy-updated">Last updated {LAST_UPDATED}</p>
 
@@ -63,22 +62,22 @@ export default function Rules() {
           </ol>
         </nav>
 
-        <Section id="road" title="1. Rules of the road">
-          <p>We want this to be a great project for everyone. Here are a few simple rules.</p>
-          <h3 className="policy-h3">Be kind</h3>
+        <Section id="fees" title="1. What your tuition covers">
           <p>
-            Be kind and respectful to every participant. Everyone is growing and learning together. See the{' '}
-            <a href="#conduct">code of conduct</a>.
+            Tuition is <b>{FEE}</b>, paid when you register on <a href={HOP_URL}>Hop</a>. It covers:
           </p>
-          <h3 className="policy-h3">Use the tools for the project only</h3>
-          <p>
-            The Claude access, software tools and server we give you are only for working on the jam game, not
-            for personal projects, paid work, automated scraping or heavy use. We need that capacity so every team has
-            what it needs. Using the jam, the game, its code or any of the tools for anything illegal or malicious,
-            at any time, will not be tolerated: you will be removed from the jam right away, with no refund. Your access runs for one month from
-            kickoff. After that, the game&apos;s code stays in a public GitHub repository you can always access. See{' '}
-            <a href="#tools">Tools and access</a>.
-          </p>
+          <ul>
+            <li>14 live hours of sessions and office hours over two weeks.</li>
+            <li>Coaching from two experienced designers, in sessions and on Discord.</li>
+            <li>
+              All the tools and hosting you&apos;ll need for one month, including a seat on our Claude Team plan (see{' '}
+              <a href="#tools">Tools and access</a>).
+            </li>
+            <li>Platform and payment fees from Hop and Stripe.</li>
+            <li>
+              A <b>{REBATE} completion rebate</b>, paid as a gift card when you finish.
+            </li>
+          </ul>
           <h3 className="policy-h3">Finish for the {REBATE} rebate</h3>
           <p>We love rewarding people who finish. You get a {REBATE} gift card after the jam when you:</p>
           <ul>
@@ -97,34 +96,9 @@ export default function Rules() {
             If you leave partway through or don&apos;t follow these rules, you don&apos;t get the {REBATE} back. If a
             teammate leaves, everyone who stays and presents still gets theirs.
           </p>
-          <h3 className="policy-h3">Show your work</h3>
-          <p>
-            Everyone shares ownership of the game and has access to the code, for portfolios and personal use. Nothing
-            from the jam is off limits for your case study. See{' '}
-            <a href="#portfolio">Your work and your portfolio</a>.
-          </p>
         </Section>
 
-        <Section id="fees" title="2. What your tuition covers">
-          <p>
-            Tuition is <b>{FEE}</b>, paid when you register on <a href={HOP_URL}>Hop</a>. It covers:
-          </p>
-          <ul>
-            <li>14 live hours of sessions and office hours over two weeks.</li>
-            <li>Coaching from two experienced designers, in sessions and on Discord.</li>
-            <li>
-              All the tools and hosting you&apos;ll need for one month, including a seat on our Claude Team plan (see{' '}
-              <a href="#tools">Tools and access</a>).
-            </li>
-            <li>Platform and payment fees from Hop and Stripe.</li>
-            <li>
-              A <b>{REBATE} completion rebate</b>, paid as a gift card when you finish (see{' '}
-              <a href="#road">Rules of the road</a>).
-            </li>
-          </ul>
-        </Section>
-
-        <Section id="refunds" title="3. Refunds">
+        <Section id="refunds" title="2. Refunds">
           <ul>
             <li>
               <b>Before the jam starts:</b> cancel on <a href={HOP_URL}>Hop</a> any time before the kickoff session and
@@ -147,7 +121,7 @@ export default function Rules() {
           </p>
         </Section>
 
-        <Section id="tools" title="4. Tools and access">
+        <Section id="tools" title="3. Tools and access">
           <p>
             We give you access to Claude (on our Claude Team plan) and the other tools the jam uses, such as GitHub,
             Vercel, Supabase, Linear, PostHog and Figma. It&apos;s an industry-standard tech stack, the same tools
@@ -161,7 +135,7 @@ export default function Rules() {
             <li>
               <b>For the project only.</b> Use the tools only to work on the jam game. Don&apos;t use them for anything
               else, including personal projects, other games, paid work, automated scraping or heavy use that leaves
-              less for other teams.
+              less for other teams. We need that capacity so every team has what it needs.
             </li>
             <li>
               <b>Nothing illegal or malicious.</b> Never use the jam, the game, its code or any of the tools for
@@ -183,7 +157,7 @@ export default function Rules() {
           </ul>
         </Section>
 
-        <Section id="license" title="5. The project license">
+        <Section id="license" title="4. The project license">
           <p>
             The game&apos;s code is public and released under the{' '}
             <a href={LICENSE_URL}>PolyForm Noncommercial License 1.0.0</a>. In plain terms:
@@ -208,7 +182,7 @@ export default function Rules() {
           </p>
         </Section>
 
-        <Section id="portfolio" title="6. Your work and your portfolio">
+        <Section id="portfolio" title="5. Your work and your portfolio">
           <p>
             Everyone who takes part shares ownership of the game and keeps access to the code, to use in a portfolio or
             to keep building on for personal use.
@@ -224,10 +198,10 @@ export default function Rules() {
           </p>
         </Section>
 
-        <Section id="conduct" title="7. Code of conduct">
+        <Section id="conduct" title="6. Code of conduct">
           <p>
-            Be polite, considerate and professional with everyone: participants, coaches and players. Everyone is learning
-            together.
+            Be kind, polite, considerate and professional with everyone: participants, coaches and players. Everyone is
+            growing and learning together.
           </p>
           <p>We won&apos;t tolerate:</p>
           <ul>
@@ -250,7 +224,7 @@ export default function Rules() {
           </p>
         </Section>
 
-        <Section id="terms" title="8. Terms of use">
+        <Section id="terms" title="7. Terms of use">
           <ul>
             <li>
               <b>Who can join:</b> you must be 18 or older. GlitchFix.Dev is based in the United States, and you can
@@ -285,7 +259,7 @@ export default function Rules() {
           </ul>
         </Section>
 
-        <Section id="privacy" title="9. Privacy policy">
+        <Section id="privacy" title="8. Privacy policy">
           <h3 className="policy-h3">What we collect</h3>
           <ul>
             <li>
@@ -323,7 +297,7 @@ export default function Rules() {
           </p>
         </Section>
 
-        <Section id="liability" title="10. Liability and the fine print">
+        <Section id="liability" title="9. Liability and the fine print">
           <ul>
             <li>
               <b>No guarantees:</b> we can&apos;t promise a job or the exact results of the build. The goal is to gain
@@ -358,7 +332,7 @@ export default function Rules() {
           </ul>
         </Section>
 
-        <Section id="agreement" title="11. How you agree">
+        <Section id="agreement" title="10. How you agree">
           <p>
             When the jam starts, we&apos;ll send everyone a short form to agree to these rules, terms and policies.
             You&apos;ll get access to the tools, the GitHub organization and the jam channels once you&apos;ve agreed.

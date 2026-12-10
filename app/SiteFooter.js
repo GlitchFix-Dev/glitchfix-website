@@ -31,7 +31,7 @@ export default function SiteFooter() {
       </div>
       <div className="footer-legal">
         <div className="wrap footer-legal-row">
-          <a href={RULES_URL}>Rules of the road</a>
+          <a href={RULES_URL}>Rules</a>
           <a href={`${RULES_URL}#terms`}>Terms of use</a>
           <a href={`${RULES_URL}#privacy`}>Privacy policy</a>
         </div>

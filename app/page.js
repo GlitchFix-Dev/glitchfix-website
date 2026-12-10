@@ -115,7 +115,7 @@ const FAQ = [
   [
     'Where are the rules, refunds and terms?',
     <>
-      Everything is on the <a href={RULES_URL}>rules page</a>: the rules of the road, what your tuition covers, refunds,
+      Everything is on the <a href={RULES_URL}>rules page</a>: what your tuition covers, the completion rebate, refunds,
       tools, portfolio use, the code of conduct, terms of use and privacy policy.
     </>,
   ],
@@ -346,7 +346,7 @@ export default function Home() {
               ))}
             </div>
             <p className="note">
-              By signing up, you agree to the <a href={RULES_URL}>full rules of the road</a>.
+              By signing up, you agree to the <a href={RULES_URL}>full rules, terms and policies</a>.
             </p>
           </div>
         </section>
