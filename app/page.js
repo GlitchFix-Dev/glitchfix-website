@@ -291,7 +291,7 @@ export default function Home() {
               ))}
             </ul>
             <p className="note">
-              Many companies use these tools every day. Where we swap one out, it&apos;s for a close equivalent, so you
+              An industry-standard tech stack, the same tools (or close equivalents) that teams use every day, so you
               learn the concepts you&apos;ll meet on the job.
             </p>
           </div>
