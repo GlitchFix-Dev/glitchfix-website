@@ -133,8 +133,7 @@ export default function Rules() {
           <ul>
             <li>
               <b>Before the jam starts:</b> cancel on <a href={HOP_URL}>Hop</a> any time before the kickoff session. We
-              follow Hop&apos;s refund policy for seats in the jam, because Hop is the platform where we list the jam and
-              collect payment.
+              follow the refund policy that Hop uses.
             </li>
             <li>
               <b>Once kickoff starts:</b> no refunds.
