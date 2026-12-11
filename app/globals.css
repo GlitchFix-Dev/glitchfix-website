@@ -1464,7 +1464,7 @@ html.has-pixel-cursor * {
 /* ------------------------------------------------------------------
    Glass finish
    Soft lime, pink and violet light sits behind the page so the frosted,
-   see-through surfaces (header, cards, court) have something to blur,
+   see-through surfaces (cards, court) have something to blur,
    and the solid buttons and price card get a glossy top sheen.
    Everything for the effect lives in this block.
    ------------------------------------------------------------------ */
@@ -1486,23 +1486,77 @@ body {
   background-attachment: fixed;
 }
 
-/* Header: frosted bar that stays on top while scrolling (on phones it wraps tall, so it scrolls away there). */
-.site-header {
-  position: relative;
-  z-index: 50;
-  background: rgba(20, 18, 31, 0.55);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border-bottom-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 30px rgba(0, 0, 0, 0.18);
+/* Header: a solid bar that stays on top while scrolling, on every page and screen size. */
+:root {
+  --header-space: 96px; /* room a linked section leaves for the header */
 }
-@media (min-width: 760px) {
-  .site-header {
-    position: sticky;
-    top: 0;
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--night);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+section[id] {
+  scroll-margin-top: var(--header-space);
+}
+/* Below this width the links don't fit beside the logo. Keep the bar short: the logo and Register on top,
+   and everything else in one row underneath that scrolls sideways if it has to. */
+@media (max-width: 1079px) {
+  :root {
+    --header-space: 120px;
   }
-  section[id] {
-    scroll-margin-top: 96px;
+  .header-row {
+    position: relative;
+    padding-top: 12px;
+    padding-bottom: 8px;
+    gap: 8px;
+  }
+  .logo {
+    min-height: 40px;
+  }
+  .nav {
+    flex-wrap: nowrap;
+    width: calc(100% + 2 * var(--gutter));
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 4px var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+  .nav > a {
+    flex: none;
+  }
+  .nav .btn-primary {
+    position: absolute;
+    top: 12px;
+    right: var(--gutter);
+  }
+}
+@media (max-width: 479px) {
+  .logo {
+    font-size: 11px;
+    gap: 8px;
+  }
+  .nav {
+    gap: 18px;
+  }
+  .nav .btn-sm {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+}
+
+/* The smallest phones: drop the mark so the name doesn't run into Register. */
+@media (max-width: 374px) {
+  .logo {
+    font-size: 10px;
+  }
+  .logo-glitch {
+    display: none;
   }
 }
 
@@ -1612,7 +1666,7 @@ body {
   color: var(--text-muted);
 }
 .policy-callout {
-  scroll-margin-top: 96px;
+  scroll-margin-top: var(--header-space);
   margin: 0 0 24px;
   padding: 16px 20px;
   border: 2px solid var(--line);
@@ -1640,7 +1694,7 @@ body {
   columns: 2 220px;
 }
 .policy-section {
-  scroll-margin-top: 96px;
+  scroll-margin-top: var(--header-space);
   padding-top: 40px;
   border-top: 1px solid var(--line);
   margin-top: 40px;
