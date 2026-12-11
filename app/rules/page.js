@@ -132,8 +132,9 @@ export default function Rules() {
         <Section id="refunds" title="2. Refunds">
           <ul>
             <li>
-              <b>Before the jam starts:</b> cancel on <a href={HOP_URL}>Hop</a> any time before the kickoff session and
-              we refund your tuition in full.
+              <b>Before the jam starts:</b> cancel on <a href={HOP_URL}>Hop</a> any time before the kickoff session. We
+              follow Hop&apos;s refund policy for seats in the jam, because Hop is the platform where we list the jam and
+              collect payment.
             </li>
             <li>
               <b>Once kickoff starts:</b> no refunds.
@@ -152,8 +153,9 @@ export default function Rules() {
             kickoff starts you lose that right to cancel.
           </p>
           <p>
-            To cancel, use your registration on <a href={HOP_URL}>Hop</a>. Refunds go back to the payment method you
-            used there.
+            To cancel, use your registration on <a href={HOP_URL}>Hop</a>, or message an organizer on{' '}
+            <a href={DISCORD_URL}>Discord</a>. Refunds normally go back to the payment method you used on Hop. If Hop
+            can&apos;t process your refund, we&apos;ll refund you directly within 10 business days.
           </p>
           <p>
             <b>If something&apos;s wrong with a charge</b>, please message us first so we can fix it quickly. If you
@@ -331,7 +333,7 @@ export default function Rules() {
               <b>Changes:</b> we may update these policies. We&apos;ll post updates on Discord and email you about any
               important change. Changes don&apos;t apply to a jam you&apos;ve already paid for unless they&apos;re in
               your favor or you agree to them. If you don&apos;t agree with a change made before your jam&apos;s kickoff,
-              you can cancel for a full refund.
+              you can cancel before kickoff under our <a href="#refunds">refund policy</a>.
             </li>
           </ul>
         </Section>
@@ -499,7 +501,7 @@ export default function Rules() {
           </p>
           <p>
             <b>You need to submit the form before kickoff</b> to get access to the tools and sessions. If you don&apos;t
-            agree, cancel on <a href={HOP_URL}>Hop</a> before kickoff for a full refund.
+            agree, cancel on <a href={HOP_URL}>Hop</a> before kickoff. See <a href="#refunds">Refunds</a>.
           </p>
           <p>
             Questions about anything here? Ask us on <a href={DISCORD_URL}>Discord</a> before you register.
