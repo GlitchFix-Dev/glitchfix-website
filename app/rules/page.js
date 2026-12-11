@@ -130,37 +130,7 @@ export default function Rules() {
         </Section>
 
         <Section id="refunds" title="2. Refunds">
-          <ul>
-            <li>
-              <b>Before the jam starts:</b> cancel on <a href={HOP_URL}>Hop</a> any time before the kickoff session. We
-              follow the refund policy that Hop uses.
-            </li>
-            <li>
-              <b>Once kickoff starts:</b> no refunds.
-            </li>
-            <li>
-              <b>If we cancel the jam:</b> you get a full refund.
-            </li>
-            <li>
-              <b>If we remove you</b> under the <a href="#conduct">code of conduct</a>, there&apos;s no refund and no
-              rebate, and your access to tools and the jam is revoked.
-            </li>
-          </ul>
-          <p>
-            <b>If you live in the EU or UK</b>, you normally have 14 days to cancel an online purchase. By registering
-            for a jam that starts within those 14 days, you ask us to start the service early, and you accept that once
-            kickoff starts you lose that right to cancel.
-          </p>
-          <p>
-            To cancel, use your registration on <a href={HOP_URL}>Hop</a>, or message an organizer on{' '}
-            <a href={DISCORD_URL}>Discord</a>. Refunds normally go back to the payment method you used on Hop. If Hop
-            can&apos;t process your refund, we&apos;ll refund you directly within 10 business days.
-          </p>
-          <p>
-            <b>If something&apos;s wrong with a charge</b>, please message us first so we can fix it quickly. If you
-            open a dispute with your bank or card company, we may pause your access to the jam and the tools while
-            it&apos;s open.
-          </p>
+          <p>We follow the refund policy that <a href={HOP_URL}>Hop</a> uses.</p>
         </Section>
 
         <Section id="tools" title="3. Tools and access">
