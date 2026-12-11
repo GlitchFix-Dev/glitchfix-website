@@ -130,7 +130,9 @@ export default function Rules() {
         </Section>
 
         <Section id="refunds" title="2. Refunds">
-          <p>We follow the refund policy that <a href={HOP_URL}>Hop</a> uses.</p>
+          <p>
+            We follow the refund policy that <a href={HOP_URL}>Hop</a> uses. Once kickoff starts, there are no refunds.
+          </p>
         </Section>
 
         <Section id="tools" title="3. Tools and access">
