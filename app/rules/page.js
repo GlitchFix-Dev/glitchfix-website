@@ -4,7 +4,7 @@
 
 import SiteHeader from '../SiteHeader';
 import SiteFooter from '../SiteFooter';
-import { HOP_URL, DISCORD_URL, CONTACT_EMAIL } from '../links';
+import { HOP_HOME_URL, HOP_URL, DISCORD_URL, CONTACT_EMAIL } from '../links';
 
 const LICENSE_URL = 'https://polyformproject.org/licenses/noncommercial/1.0.0/';
 const ANTHROPIC_USAGE_POLICY_URL = 'https://www.anthropic.com/legal/aup';
@@ -131,7 +131,7 @@ export default function Rules() {
 
         <Section id="refunds" title="2. Refunds">
           <p>
-            We follow the refund policy that <a href={HOP_URL}>Hop</a> uses. Once kickoff starts, there are no refunds.
+            We follow the refund policy that <a href={HOP_HOME_URL}>Hop</a> uses. Once kickoff starts, there are no refunds.
           </p>
         </Section>
 
